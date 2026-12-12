@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -5,9 +6,9 @@
 <title>Le Cercle des joueurs Clash Royale</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
-:root{--bg:#f0f2f5;--card:#fff;--text:#1c1e21;--muted:#65676b;--blue:#1877f2;--line:#dddfe2;--chip:#e7f3ff;--green:#16a34a;
+:root{--bg:#f0f2f5;--card:#fff;--text:#1c1e21;--muted:#65676b;--blue:#1877f2;--line:#dddfe2;--chip:#e7f3ff;--green:#16a34a;--admin:#dc2626;--mod:#d97706;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#18191a;--card:#242526;--text:#e4e6eb;--muted:#b0b3b8;--blue:#4599ff;--line:#3e4042;--chip:#263951;--green:#4ade80}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#18191a;--card:#242526;--text:#e4e6eb;--muted:#b0b3b8;--blue:#4599ff;--line:#3e4042;--chip:#263951;--green:#4ade80;--admin:#f87171;--mod:#fbbf24}}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
@@ -17,11 +18,11 @@ header .search-wrap{flex:1;max-width:300px}
 header span#status{margin-left:auto;color:var(--muted);font-size:13px;white-space:nowrap}
 .banner{max-width:760px;margin:0 auto;padding:0 12px}
 .banner img{display:block;width:100%;aspect-ratio:1344 / 756;max-height:auto;object-fit:contain;border-radius:0 0 14px 14px}
-.layout{max-width:960px;margin:0 auto;padding:16px 12px 48px;display:grid;grid-template-columns:1fr 290px;gap:16px;align-items:start}
+.layout{max-width:960px;margin:0 auto;padding:16px 12px 48px;display:grid;grid-template-columns:1fr 300px;gap:16px;align-items:start}
 @media (max-width:820px){.layout{grid-template-columns:1fr}}
 .card{background:var(--card);border-radius:12px;padding:13px 15px;margin-bottom:14px;box-shadow:0 1px 2px rgba(0,0,0,.12)}
-.card h3{margin:0 0 10px;font-size:15px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
-textarea,input[type="text"],input[type="email"],input[type="password"],input[type="number"],input[type="search"]{width:100%;font:inherit;color:var(--text);background:var(--bg);border:0;border-radius:18px;padding:9px 14px;outline:none}
+.card h3{margin:0 0 10px;font-size:14px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+textarea,input[type="text"],input[type="email"],input[type="password"],input[type="number"],input[type="search"],input[type="url"]{width:100%;font:inherit;color:var(--text);background:var(--bg);border:0;border-radius:18px;padding:9px 14px;outline:none}
 textarea{resize:vertical;min-height:74px;border-radius:12px}
 button{font:inherit;cursor:pointer;border:0;border-radius:8px;padding:7px 12px;background:none;color:var(--muted);font-weight:600;transition:background .15s}
 button:hover{background:var(--bg)}
@@ -34,6 +35,8 @@ button.on{color:var(--blue)}
 .name{font-weight:600}.time{font-size:12px;color:var(--muted)}
 .body{margin:10px 0;white-space:pre-wrap;word-break:break-word;font-size:15.5px}
 .post-img{width:100%;max-height:460px;object-fit:contain;background:#000;border-radius:10px;margin:8px 0;display:block;cursor:zoom-in}
+.yt-wrap{position:relative;width:100%;aspect-ratio:16 / 9;margin:8px 0;border-radius:10px;overflow:hidden;background:#000}
+.yt-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .stats{color:var(--muted);font-size:13px;padding:6px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between}
 .acts{display:flex;border-bottom:1px solid var(--line);margin-bottom:8px}.acts button{flex:1}
 .cm{display:flex;gap:8px;margin:7px 0;align-items:flex-start}
@@ -43,19 +46,23 @@ button.on{color:var(--blue)}
 select{font:inherit;color:var(--text);background:var(--bg);border:0;border-radius:8px;padding:7px 10px}
 .chip{display:inline-block;background:var(--chip);color:var(--blue);border-radius:10px;padding:1px 8px;font-size:12px;font-weight:600;margin-left:6px}
 .clan-badge{display:inline-block;background:rgba(22,163,74,.14);color:var(--green);border-radius:10px;padding:1px 8px;font-size:12px;font-weight:600;margin-left:6px}
+.role-badge{display:inline-block;border-radius:10px;padding:1px 8px;font-size:11px;font-weight:700;margin-left:6px;text-transform:uppercase}
+.role-admin{background:rgba(220,38,38,.15);color:var(--admin)}
+.role-mod{background:rgba(217,119,6,.16);color:var(--mod)}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
 .tabs button{background:var(--card);border-radius:16px}
 .tabs button.on{background:var(--blue);color:#fff}
 .composer-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
-.photo-btn{background:var(--bg);color:var(--text);border-radius:18px;padding:7px 13px;font-size:13px;display:inline-flex;align-items:center;gap:6px}
+.photo-btn{background:var(--bg);color:var(--text);border-radius:18px;padding:7px 13px;font-size:13px;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
 .preview-wrap{position:relative;margin-top:10px;display:inline-block;max-width:100%}
 .preview-wrap img{max-height:220px;border-radius:10px;display:block;border:1px solid var(--line)}
 .preview-rm{position:absolute;top:6px;right:6px;background:rgba(0,0,0,.7);color:#fff;border-radius:50%;width:26px;height:26px;padding:0;font-size:13px}
-.member-item{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}
+.member-item{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
 .member-item:last-child{border-bottom:0}
 .member-info{min-width:0;flex:1}
-.member-name{font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.member-name{font-weight:600;font-size:14px;display:flex;align-items:center;flex-wrap:wrap;gap:4px}
 .member-sub{font-size:12px;color:var(--muted)}
+.role-select{font-size:12px;padding:4px 6px;border-radius:8px;background:var(--bg);color:var(--text)}
 .empty{text-align:center;color:var(--muted);padding:30px}
 .edit-box{margin:10px 0;display:flex;flex-direction:column;gap:8px}
 .edit-actions{display:flex;justify-content:flex-end;gap:8px}
@@ -72,9 +79,7 @@ select{font:inherit;color:var(--text);background:var(--bg);border:0;border-radiu
 </header>
 
 <div class="banner">
-  <div class="banner">
-  <img src="https://i.postimg.cc/RZ5zt1hG/image-7abcfafc.jpg" alt="Bannière : Le Cercle des joueurs Clash Royale">
-</div>
+   <img src="https://i.postimg.cc/RZ5zt1hG/image-7abcfafc.jpg" alt="Bannière : Le Cercle des joueurs Clash Royale">
 </div>
 
 <div class="layout">
@@ -95,9 +100,12 @@ select{font:inherit;color:var(--text);background:var(--bg);border:0;border-radiu
     <div class="card" id="composer" hidden>
       <div class="row" style="margin-bottom:8px">
         <div class="av" id="composerAv">?</div>
-        <span class="name" id="composerPrompt">Partage une actu, un combat ou une photo avec le clan…</span>
+        <span class="name" id="composerPrompt">Partage une actu, une vidéo YouTube ou une photo…</span>
       </div>
-      <textarea id="txt" maxlength="1000" placeholder="Quoi de neuf dans l’arène ?"></textarea>
+      <textarea id="txt" maxlength="1000" placeholder="Quoi de neuf dans l’arène ? (Colle un lien YouTube directement ici ou ci-dessous)"></textarea>
+      <div style="margin-top:8px">
+        <input id="ytInput" type="url" placeholder="▶️ Lien vidéo YouTube (optionnel : https://youtu.be/...)">
+      </div>
       <div class="preview-wrap" id="imgPreviewWrap" hidden>
         <img id="imgPreview" alt="Aperçu de l’image">
         <button type="button" class="preview-rm" id="rmImgBtn" title="Retirer l’image">✕</button>
@@ -145,7 +153,7 @@ const SUPABASE_URL = 'https://vhgstlawdygnqhuyjrkd.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_w_RHitYBVmO_9MoxWJdY9Q_sHgDr2TD';
 
 const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-const CATS = ['Tous', 'Mon clan', 'Général', 'Combats & Replays', 'Recrutement clan', 'Astuces'];
+const CATS = ['Tous', 'Mon clan', 'Général', 'Vidéos & Replays', 'Recrutement clan', 'Astuces'];
 
 const feed = document.getElementById('feed');
 const statusEl = document.getElementById('status');
@@ -172,6 +180,15 @@ function nm(id) {
   return (profs[id] && profs[id].username) || 'Joueur';
 }
 
+function myRole() {
+  return (me && profs[me.id] && profs[me.id].role) || 'member';
+}
+
+function canModerate() {
+  const r = myRole();
+  return r === 'admin' || r === 'moderator';
+}
+
 function ini(id) {
   return nm(id).trim().charAt(0).toUpperCase() || '?';
 }
@@ -183,6 +200,32 @@ function ago(ts) {
   if (s < 3600) return Math.floor(s / 60) + ' min';
   if (s < 86400) return Math.floor(s / 3600) + ' h';
   return new Date(time).toLocaleDateString('fr-FR');
+}
+
+function extractYouTubeId(text) {
+  if (!text) return null;
+  const match = text.match(
+    /(?:https?:\/\/)?(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/
+  );
+  return match ? match[1] : null;
+}
+
+function createYouTubeEmbed(videoId) {
+  const wrap = el('div', 'yt-wrap');
+  const iframe = document.createElement('iframe');
+  iframe.src = `https://www.youtube-nocookie.com/embed/${videoId}`;
+  iframe.title = 'Vidéo YouTube partagée';
+  iframe.loading = 'lazy';
+  iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+  iframe.allowFullscreen = true;
+  wrap.appendChild(iframe);
+  return wrap;
+}
+
+function createRoleBadge(role) {
+  if (role === 'admin') return el('span', 'role-badge role-admin', '👑 Admin');
+  if (role === 'moderator') return el('span', 'role-badge role-mod', '🛡️ Modérateur');
+  return null;
 }
 
 function renderTabs() {
@@ -216,18 +259,51 @@ function renderMembers() {
     return;
   }
 
+  const isAdmin = myRole() === 'admin';
   const frag = document.createDocumentFragment();
+
   members.forEach((m) => {
     const item = el('div', 'member-item');
     item.appendChild(el('div', 'av sm', (m.username || 'J').trim().charAt(0).toUpperCase()));
 
     const info = el('div', 'member-info');
-    info.appendChild(el('div', 'member-name', m.username || 'Joueur'));
+    const nameRow = el('div', 'member-name');
+    nameRow.appendChild(el('span', '', m.username || 'Joueur'));
+    const badge = createRoleBadge(m.role);
+    if (badge) nameRow.appendChild(badge);
+    info.appendChild(nameRow);
+
     const subParts = [];
     if (m.clan) subParts.push('🛡️ ' + m.clan);
     if (m.trophies) subParts.push('🏆 ' + m.trophies);
     info.appendChild(el('div', 'member-sub', subParts.join(' · ') || 'Sans clan renseigné'));
     item.appendChild(info);
+
+    // L'admin peut nommer ou retirer des modérateurs
+    if (isAdmin && me && m.id !== me.id) {
+      const sel = el('select', 'role-select');
+      [
+        { val: 'member', label: 'Membre' },
+        { val: 'moderator', label: 'Modérateur' },
+        { val: 'admin', label: 'Admin' },
+      ].forEach((r) => {
+        const opt = el('option', '', r.label);
+        opt.value = r.val;
+        if ((m.role || 'member') === r.val) opt.selected = true;
+        sel.appendChild(opt);
+      });
+      sel.onchange = async () => {
+        const { error } = await supabase
+          .from('profiles')
+          .update({ role: sel.value })
+          .eq('id', m.id);
+        statusEl.textContent = error
+          ? 'Action refusée : ' + error.message
+          : `Rôle mis à jour pour ${m.username || 'Joueur'}`;
+        await loadAll();
+      };
+      item.appendChild(sel);
+    }
 
     frag.appendChild(item);
   });
@@ -337,6 +413,7 @@ function render() {
   const val = open ? document.activeElement.value : '';
   const q = searchQuery.trim().toLowerCase();
   const myClan = me ? (profs[me.id]?.clan || '').trim().toLowerCase() : '';
+  const staff = canModerate();
 
   const vis = posts.filter((p) => {
     const authorProf = profs[p.user_id] || {};
@@ -374,6 +451,8 @@ function render() {
     const meta = el('div');
     const pf = profs[p.user_id] || {};
     const title = el('div', 'name', nm(p.user_id));
+    const roleBadge = createRoleBadge(pf.role);
+    if (roleBadge) title.appendChild(roleBadge);
     if (pf.clan) title.appendChild(el('span', 'clan-badge', '🛡️ ' + pf.clan));
     title.appendChild(el('span', 'chip', p.category || 'Général'));
     meta.appendChild(title);
@@ -392,6 +471,13 @@ function render() {
       card.appendChild(renderEditForm(p));
     } else {
       card.appendChild(el('div', 'body', p.content));
+
+      // Détection automatique d'un lien YouTube dans le texte de la publication
+      const ytId = extractYouTubeId(p.content);
+      if (ytId) {
+        card.appendChild(createYouTubeEmbed(ytId));
+      }
+
       if (p.image_url) {
         const img = el('img', 'post-img');
         img.src = p.image_url;
@@ -427,19 +513,26 @@ function render() {
     };
     acts.appendChild(likeBtn);
 
-    if (me && p.user_id === me.id) {
+    const isOwner = Boolean(me && p.user_id === me.id);
+    if (isOwner) {
       const editBtn = el('button', editingPostId === p.id ? 'on' : '', '✏️ Modifier');
       editBtn.onclick = () => {
         editingPostId = editingPostId === p.id ? null : p.id;
         render();
       };
       acts.appendChild(editBtn);
+    }
 
-      const delBtn = el('button', '', '🗑️ Supprimer');
+    // L'auteur OU un admin/modérateur peut supprimer la publication
+    if (isOwner || staff) {
+      const delLabel = !isOwner && staff ? '🗑️ Supprimer (Mod)' : '🗑️ Supprimer';
+      const delBtn = el('button', '', delLabel);
       delBtn.onclick = async () => {
+        if (!isOwner && !confirm('Supprimer cette publication en tant que modérateur ?')) return;
         if (editingPostId === p.id) editingPostId = null;
-        await supabase.from('posts').delete().eq('id', p.id);
-        await loadAll();
+        const { error } = await supabase.from('posts').delete().eq('id', p.id);
+        statusEl.textContent = error ? 'Suppression refusée : ' + error.message : 'Publication supprimée';
+        if (!error) await loadAll();
       };
       acts.appendChild(delBtn);
     }
@@ -449,13 +542,17 @@ function render() {
       const row = el('div', 'cm');
       row.appendChild(el('div', 'av sm', ini(k.user_id)));
       const bubble = el('div', 'b');
-      bubble.appendChild(el('div', 'name', nm(k.user_id)));
+      const cmHead = el('div', 'name', nm(k.user_id));
+      const cmRole = createRoleBadge(profs[k.user_id]?.role);
+      if (cmRole) cmHead.appendChild(cmRole);
+      bubble.appendChild(cmHead);
       bubble.appendChild(el('div', '', k.content));
       row.appendChild(bubble);
 
-      if (me && k.user_id === me.id) {
+      const isCmOwner = Boolean(me && k.user_id === me.id);
+      if (isCmOwner || staff) {
         const delCm = el('button', 'cm-del', '✕');
-        delCm.title = 'Supprimer mon commentaire';
+        delCm.title = isCmOwner ? 'Supprimer mon commentaire' : 'Supprimer ce commentaire (Modérateur)';
         delCm.onclick = async () => {
           const { error } = await supabase.from('comments').delete().eq('id', k.id);
           statusEl.textContent = error ? 'Suppression refusée' : 'Commentaire supprimé';
@@ -505,7 +602,9 @@ function syncAuthUI() {
     statusEl.textContent = 'Connecté';
     loggedOut.hidden = true;
     loggedIn.hidden = false;
-    who.textContent = `Connecté : ${nm(me.id)}`;
+    who.replaceChildren(el('span', '', `Connecté : ${nm(me.id)}`));
+    const rb = createRoleBadge(myRole());
+    if (rb) who.appendChild(rb);
     document.getElementById('prof').hidden = false;
     document.getElementById('composer').hidden = false;
     document.getElementById('composerAv').textContent = ini(me.id);
@@ -587,10 +686,22 @@ document.getElementById('pub').onclick = async () => {
   if (!me) return;
   const pubBtn = document.getElementById('pub');
   const txt = document.getElementById('txt');
-  const content = txt.value.trim();
+  const ytInput = document.getElementById('ytInput');
+  const rawText = txt.value.trim();
+  const ytLink = ytInput.value.trim();
 
-  if (!content && !selectedFile) {
-    statusEl.textContent = 'Écris un message ou choisis une image.';
+  if (ytLink && !extractYouTubeId(ytLink)) {
+    statusEl.textContent = 'Lien YouTube invalide (ex: https://youtu.be/...)';
+    return;
+  }
+
+  const parts = [];
+  if (rawText) parts.push(rawText);
+  if (ytLink && !rawText.includes(ytLink)) parts.push(ytLink);
+  const finalContent = parts.join('\n');
+
+  if (!finalContent && !selectedFile) {
+    statusEl.textContent = 'Écris un message, ajoute une vidéo YouTube ou choisis une image.';
     return;
   }
 
@@ -618,8 +729,8 @@ document.getElementById('pub').onclick = async () => {
 
     const { error } = await supabase.from('posts').insert({
       user_id: me.id,
-      content: content || '📷 Image partagée',
-      category: catSelect.value || 'Général',
+      content: finalContent || '📷 Image partagée',
+      category: catSelect.value || (ytLink ? 'Vidéos & Replays' : 'Général'),
       image_url: imageUrl,
     });
 
@@ -627,6 +738,7 @@ document.getElementById('pub').onclick = async () => {
       statusEl.textContent = 'Publication refusée : ' + error.message;
     } else {
       txt.value = '';
+      ytInput.value = '';
       selectedFile = null;
       imgInput.value = '';
       imgPreviewWrap.hidden = true;
@@ -662,4 +774,3 @@ syncAuthUI();
 </script>
 </body>
 </html>
-
