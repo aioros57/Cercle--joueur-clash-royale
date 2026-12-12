@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -5,9 +6,9 @@
 <title>Le Cercle des joueurs Clash Royale</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
-:root{--bg:#f0f2f5;--card:#fff;--text:#1c1e21;--muted:#65676b;--blue:#1877f2;--line:#dddfe2;--chip:#e7f3ff;--elixir:#7c3aed;--elixir-bg:#f3e8ff;
+:root{--bg:#f0f2f5;--card:#fff;--text:#1c1e21;--muted:#65676b;--blue:#1877f2;--line:#dddfe2;--chip:#e7f3ff;--elixir:#7c3aed;--elixir-bg:#f3e8ff;--evo:#d97706;--evo-bg:#fef3c7;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#18191a;--card:#242526;--text:#e4e6eb;--muted:#b0b3b8;--blue:#4599ff;--line:#3e4042;--chip:#263951;--elixir:#c084fc;--elixir-bg:#3b1d5e}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#18191a;--card:#242526;--text:#e4e6eb;--muted:#b0b3b8;--blue:#4599ff;--line:#3e4042;--chip:#263951;--elixir:#c084fc;--elixir-bg:#3b1d5e;--evo:#fbbf24;--evo-bg:#452c04}}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
@@ -40,14 +41,26 @@ select{font:inherit;color:var(--text);background:var(--bg);border:0;border-radiu
 .empty{text-align:center;color:var(--muted);padding:30px}
 .deck-box{background:var(--bg);border-radius:10px;padding:10px;margin:8px 0 10px}
 .deck-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;font-size:13px;font-weight:700}
-.deck-meta{display:flex;align-items:center;gap:8px}
+.deck-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .elixir{background:var(--elixir-bg);color:var(--elixir);padding:2px 9px;border-radius:999px}
+.evo-tag{background:var(--evo-bg);color:var(--evo);padding:1px 6px;border-radius:6px;font-size:10px;font-weight:800;margin-left:4px;vertical-align:middle}
 .copy-btn{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:12px;color:var(--text)}
 .copy-btn:hover{border-color:var(--blue);color:var(--blue)}
 .deck-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .deck-card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:12px;font-weight:600;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.deck-inputs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.hint{font-size:12px;color:var(--muted);margin-top:4px}
+.deck-toolbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+.drawer{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:8px}
+.drawer-top{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.drawer-filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.drawer-filters button{background:var(--card);border-radius:14px;padding:5px 10px;font-size:12px}
+.drawer-filters button.on{background:var(--blue);color:#fff}
+.picker-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:6px;max-height:240px;overflow-y:auto;padding-right:2px}
+.pick-btn{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 8px;text-align:left;font-size:12px;color:var(--text);display:flex;flex-direction:column;gap:2px}
+.pick-btn.picked{border-color:var(--blue);background:var(--chip);color:var(--blue)}
+.pick-sub{font-size:11px;color:var(--muted)}
+.selected-bar{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.sel-pill{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 9px;font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:5px}
+.sel-pill button{padding:0 2px;font-size:12px;color:var(--muted)}
 .edit-box{margin:10px 0;display:flex;flex-direction:column;gap:8px}
 .edit-actions{display:flex;justify-content:flex-end;gap:8px}
 .edit-actions button.save{background:var(--blue);color:#fff}
@@ -72,20 +85,30 @@ select{font:inherit;color:var(--text);background:var(--bg);border:0;border-radiu
 
   <div class="card" id="prof" hidden>
     <div class="row">
-      <input id="pseudo" maxlength="30" placeholder="Mon pseudo">
-      <input id="clan" maxlength="40" placeholder="Mon clan">
-      <input id="troph" type="number" min="0" max="20000" placeholder="Trophées" style="max-width:120px">
+      <input id="pseudo" maxlength="30" placeholder="Mon pseudo" style="flex:1;min-width:160px">
+      <input id="troph" type="number" min="0" max="20000" placeholder="Mes trophées" style="max-width:160px">
       <button id="saveprof" class="on">Enregistrer</button>
     </div>
   </div>
 
   <div class="card" id="composer" hidden>
     <textarea id="txt" maxlength="1000" placeholder="Quoi de neuf ?"></textarea>
-    <div class="deck-inputs">
-      <input id="deckCards" placeholder="8 cartes séparées par des virgules (ex: Chevaucheur, Bûche, Mousquetaire...)" style="flex:1;min-width:220px">
-      <input id="elixirAvg" type="number" step="0.1" min="1.0" max="9.9" placeholder="Élixir moy. (ex: 3.1)" style="max-width:165px">
+    <div class="deck-toolbar">
+      <button type="button" id="toggleDeckDrawer" class="copy-btn">🃏 Choisir les 8 cartes (0/8)</button>
+      <div class="deck-meta">
+        <span class="elixir" id="liveElixir">⚡ Élixir moy. : —</span>
+        <input id="elixirAvg" type="number" step="0.1" min="1.0" max="9.9" placeholder="Élixir" style="max-width:95px;padding:6px 10px">
+      </div>
     </div>
-    <div class="hint">Optionnel : renseigne les 8 cartes et le coût moyen en élixir pour partager un deck.</div>
+    <div class="selected-bar" id="selectedCardsBar"></div>
+    <div class="drawer" id="deckDrawer" hidden>
+      <div class="drawer-top">
+        <input id="cardSearch" placeholder="Rechercher une carte ou Evo…" style="flex:1;min-width:180px;padding:7px 12px">
+        <button type="button" id="clearDeckBtn" class="copy-btn">Vider</button>
+      </div>
+      <div class="drawer-filters" id="cardFilters"></div>
+      <div class="picker-grid" id="cardPickerGrid"></div>
+    </div>
     <select id="cat"></select>
     <button class="primary" id="pub">Publier</button>
     <div style="clear:both"></div>
@@ -98,20 +121,165 @@ select{font:inherit;color:var(--text);background:var(--bg);border:0;border-radiu
 <script type="module">
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
-const SUPABASE_URL = 'https://vhgstlawdygnqhuyjrkd.supabase.co';
+const SUPABASE_URL = ''https://vhgstlawdygnqhuyjrkd.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_w_RHitYBVmO_9MoxWJdY9Q_sHgDr2TD';
 
 const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 const CATS = ['Tous', 'Général', 'Decks', 'Recherche de clan', 'Astuces'];
 
+const CARDS_CATALOG = [
+  // Évolutions (Evo)
+  { name: 'Evo Squelettes', elixir: 1, evo: true },
+  { name: 'Evo Esprit de glace', elixir: 1, evo: true },
+  { name: 'Evo Sapeurs', elixir: 2, evo: true },
+  { name: 'Evo Chauves-souris', elixir: 2, evo: true },
+  { name: 'Evo Bombardier', elixir: 2, evo: true },
+  { name: 'Evo Électrocution', elixir: 2, evo: true },
+  { name: 'Evo Méga boule de neige', elixir: 2, evo: true },
+  { name: 'Evo Chevalier', elixir: 3, evo: true },
+  { name: 'Evo Archères', elixir: 3, evo: true },
+  { name: 'Evo Artificière', elixir: 3, evo: true },
+  { name: 'Evo Fût à gobelins', elixir: 3, evo: true },
+  { name: 'Evo Fût à squelettes', elixir: 3, evo: true },
+  { name: 'Evo Gobelin à sarbacane', elixir: 3, evo: true },
+  { name: 'Evo Fantôme royal', elixir: 3, evo: true },
+  { name: 'Evo Armée de squelettes', elixir: 3, evo: true },
+  { name: 'Evo Princesse', elixir: 3, evo: true },
+  { name: 'Evo Canon', elixir: 3, evo: true },
+  { name: 'Evo Tesla', elixir: 4, evo: true },
+  { name: 'Evo Mortier', elixir: 4, evo: true },
+  { name: 'Evo Walkyrie', elixir: 4, evo: true },
+  { name: 'Evo Bélier de combat', elixir: 4, evo: true },
+  { name: 'Evo Bûcheron', elixir: 4, evo: true },
+  { name: 'Evo Mousquetaire', elixir: 4, evo: true },
+  { name: 'Evo Dragon de l’enfer', elixir: 4, evo: true },
+  { name: 'Evo Cage gobeline', elixir: 4, evo: true },
+  { name: 'Evo Foreuse gobeline', elixir: 4, evo: true },
+  { name: 'Evo Fournaise', elixir: 4, evo: true },
+  { name: 'Evo Chasseur', elixir: 4, evo: true },
+  { name: 'Evo Sorcière', elixir: 5, evo: true },
+  { name: 'Evo Bourreau', elixir: 5, evo: true },
+  { name: 'Evo Bébé dragon', elixir: 4, evo: true },
+  { name: 'Evo Électro-dragon', elixir: 5, evo: true },
+  { name: 'Evo Horde de gargouilles', elixir: 5, evo: true },
+  { name: 'Evo Cochons royaux', elixir: 5, evo: true },
+  { name: 'Evo Géant', elixir: 5, evo: true },
+  { name: 'Evo Géant royal', elixir: 6, evo: true },
+  { name: 'Evo Géant gobelin', elixir: 6, evo: true },
+  { name: 'Evo Barbares d’élite', elixir: 6, evo: true },
+  { name: 'Evo P.E.K.K.A', elixir: 7, evo: true },
+  { name: 'Evo Méga chevalier', elixir: 7, evo: true },
+  { name: 'Evo Recrues royales', elixir: 7, evo: true },
+  { name: 'Evo Électro-géant', elixir: 7, evo: true },
+  { name: 'Evo Miroir', elixir: null, evo: true },
+
+  // Autres cartes (troupes, sorts, bâtiments, champions)
+  { name: 'Squelettes', elixir: 1, evo: false },
+  { name: 'Esprit de glace', elixir: 1, evo: false },
+  { name: 'Esprit de feu', elixir: 1, evo: false },
+  { name: 'Électro-esprit', elixir: 1, evo: false },
+  { name: 'Esprit de guérison', elixir: 1, evo: false },
+  { name: 'La Bûche', elixir: 2, evo: false },
+  { name: 'Électrocution', elixir: 2, evo: false },
+  { name: 'Boule de neige géante', elixir: 2, evo: false },
+  { name: 'Gobelins à lances', elixir: 2, evo: false },
+  { name: 'Gobelins', elixir: 2, evo: false },
+  { name: 'Chauves-souris', elixir: 2, evo: false },
+  { name: 'Sapeurs', elixir: 2, evo: false },
+  { name: 'Golem de glace', elixir: 2, evo: false },
+  { name: 'Bombardier', elixir: 2, evo: false },
+  { name: 'Fût à barbares', elixir: 2, evo: false },
+  { name: 'Chevalier', elixir: 3, evo: false },
+  { name: 'Archères', elixir: 3, evo: false },
+  { name: 'Artificière', elixir: 3, evo: false },
+  { name: 'Fût à gobelins', elixir: 3, evo: false },
+  { name: 'Fût à squelettes', elixir: 3, evo: false },
+  { name: 'Gobelin à sarbacane', elixir: 3, evo: false },
+  { name: 'Fantôme royal', elixir: 3, evo: false },
+  { name: 'Armée de squelettes', elixir: 3, evo: false },
+  { name: 'Princesse', elixir: 3, evo: false },
+  { name: 'Canon', elixir: 3, evo: false },
+  { name: 'Flèches', elixir: 3, evo: false },
+  { name: 'Tornade', elixir: 3, evo: false },
+  { name: 'Séisme', elixir: 3, evo: false },
+  { name: 'Colis royal', elixir: 3, evo: false },
+  { name: 'Mégagargouille', elixir: 3, evo: false },
+  { name: 'Gargouilles', elixir: 3, evo: false },
+  { name: 'Gang de gobelins', elixir: 3, evo: false },
+  { name: 'Mineur', elixir: 3, evo: false },
+  { name: 'Voleuse', elixir: 3, evo: false },
+  { name: 'Sorcier de glace', elixir: 3, evo: false },
+  { name: 'Mousquetaire', elixir: 4, evo: false },
+  { name: 'Mini P.E.K.K.A', elixir: 4, evo: false },
+  { name: 'Chevaucheur de cochon', elixir: 4, evo: false },
+  { name: 'Walkyrie', elixir: 4, evo: false },
+  { name: 'Bélier de combat', elixir: 4, evo: false },
+  { name: 'Bûcheron', elixir: 4, evo: false },
+  { name: 'Dragon de l’enfer', elixir: 4, evo: false },
+  { name: 'Bébé dragon', elixir: 4, evo: false },
+  { name: 'Tesla', elixir: 4, evo: false },
+  { name: 'Mortier', elixir: 4, evo: false },
+  { name: 'Tour à bombes', elixir: 4, evo: false },
+  { name: 'Cage gobeline', elixir: 4, evo: false },
+  { name: 'Foreuse gobeline', elixir: 4, evo: false },
+  { name: 'Boule de feu', elixir: 4, evo: false },
+  { name: 'Poison', elixir: 4, evo: false },
+  { name: 'Gel', elixir: 4, evo: false },
+  { name: 'Chasseur', elixir: 4, evo: false },
+  { name: 'Machine volante', elixir: 4, evo: false },
+  { name: 'Zappies', elixir: 4, evo: false },
+  { name: 'Arbre généreux', elixir: 4, evo: false },
+  { name: 'Chevalier d’or', elixir: 4, evo: false },
+  { name: 'Chevaucheuse de bélier', elixir: 5, evo: false },
+  { name: 'Sorcière', elixir: 5, evo: false },
+  { name: 'Bourreau', elixir: 5, evo: false },
+  { name: 'Électro-dragon', elixir: 5, evo: false },
+  { name: 'Horde de gargouilles', elixir: 5, evo: false },
+  { name: 'Cochons royaux', elixir: 5, evo: false },
+  { name: 'Géant', elixir: 5, evo: false },
+  { name: 'Ballon', elixir: 5, evo: false },
+  { name: 'Prince', elixir: 5, evo: false },
+  { name: 'Sorcier', elixir: 5, evo: false },
+  { name: 'Tour de l’enfer', elixir: 5, evo: false },
+  { name: 'Cimetière', elixir: 5, evo: false },
+  { name: 'Bouliste', elixir: 5, evo: false },
+  { name: 'Racailles', elixir: 5, evo: false },
+  { name: 'Reine des archers', elixir: 5, evo: false },
+  { name: 'Roi squelette', elixir: 4, evo: false },
+  { name: 'Moine', elixir: 5, evo: false },
+  { name: 'Géant royal', elixir: 6, evo: false },
+  { name: 'Géant gobelin', elixir: 6, evo: false },
+  { name: 'Barbares d’élite', elixir: 6, evo: false },
+  { name: 'Foudre', elixir: 6, evo: false },
+  { name: 'Roquette', elixir: 6, evo: false },
+  { name: 'Squelette géant', elixir: 6, evo: false },
+  { name: 'Sparky', elixir: 6, evo: false },
+  { name: 'Extracteur d’élixir', elixir: 6, evo: false },
+  { name: 'P.E.K.K.A', elixir: 7, evo: false },
+  { name: 'Méga chevalier', elixir: 7, evo: false },
+  { name: 'Recrues royales', elixir: 7, evo: false },
+  { name: 'Électro-géant', elixir: 7, evo: false },
+  { name: 'Molosse de lave', elixir: 7, evo: false },
+  { name: 'Golem', elixir: 8, evo: false },
+  { name: 'Trois mousquetaires', elixir: 9, evo: false },
+  { name: 'Miroir', elixir: null, evo: false },
+];
+
+const CARD_MAP = new Map(CARDS_CATALOG.map((c) => [c.name, c]));
+
 const feed = document.getElementById('feed');
 const statusEl = document.getElementById('status');
+const elixirAvgInput = document.getElementById('elixirAvg');
+const liveElixirEl = document.getElementById('liveElixir');
 
 let posts = [];
 let profs = {};
 let me = null;
 let cat = 'Tous';
 let editingPostId = null;
+let draftCards = [];
+let pickerFilter = 'all'; // 'all' | 'evo' | 'base'
+let pickerQuery = '';
 
 function el(tag, cls, text) {
   const node = document.createElement(tag);
@@ -137,25 +305,118 @@ function ago(ts) {
   return new Date(time).toLocaleDateString('fr-FR');
 }
 
-function parseDeckInput(rawCards, rawElixir) {
-  const cards = rawCards
-    .split(',')
-    .map((c) => c.trim())
-    .filter(Boolean);
+function computeAvgElixir(cards) {
+  const known = cards
+    .map((name) => CARD_MAP.get(name)?.elixir)
+    .filter((v) => typeof v === 'number');
+  if (!known.length) return null;
+  const avg = known.reduce((acc, v) => acc + v, 0) / known.length;
+  return Number(avg.toFixed(1));
+}
 
+function syncDraftElixir() {
+  const avg = computeAvgElixir(draftCards);
+  if (avg != null) {
+    liveElixirEl.textContent = `⚡ Élixir moy. : ${avg.toFixed(1)}`;
+    elixirAvgInput.value = avg.toFixed(1);
+  } else {
+    liveElixirEl.textContent = '⚡ Élixir moy. : —';
+  }
+}
+
+function renderDraftDeckUI() {
+  document.getElementById('toggleDeckDrawer').textContent =
+    `🃏 Choisir les 8 cartes (${draftCards.length}/8)`;
+
+  const bar = document.getElementById('selectedCardsBar');
+  bar.replaceChildren();
+  draftCards.forEach((name, idx) => {
+    const pill = el('span', 'sel-pill');
+    pill.appendChild(el('span', '', name));
+    const rm = el('button', '', '✕');
+    rm.type = 'button';
+    rm.onclick = () => {
+      draftCards.splice(idx, 1);
+      syncDraftElixir();
+      renderDraftDeckUI();
+      renderCardPicker();
+    };
+    pill.appendChild(rm);
+    bar.appendChild(pill);
+  });
+}
+
+function renderCardFilters() {
+  const box = document.getElementById('cardFilters');
+  box.replaceChildren();
+  [
+    { id: 'all', label: 'Toutes' },
+    { id: 'evo', label: '⚡ Évolutions (Evo)' },
+    { id: 'base', label: 'Autres cartes' },
+  ].forEach((f) => {
+    const b = el('button', pickerFilter === f.id ? 'on' : '', f.label);
+    b.type = 'button';
+    b.onclick = () => {
+      pickerFilter = f.id;
+      renderCardFilters();
+      renderCardPicker();
+    };
+    box.appendChild(b);
+  });
+}
+
+function renderCardPicker() {
+  const grid = document.getElementById('cardPickerGrid');
+  grid.replaceChildren();
+  const q = pickerQuery.trim().toLowerCase();
+
+  const list = CARDS_CATALOG.filter((c) => {
+    if (pickerFilter === 'evo' && !c.evo) return false;
+    if (pickerFilter === 'base' && c.evo) return false;
+    if (q && !c.name.toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  list.forEach((c) => {
+    const isPicked = draftCards.includes(c.name);
+    const btn = el('button', isPicked ? 'pick-btn picked' : 'pick-btn');
+    btn.type = 'button';
+    btn.appendChild(el('span', '', c.name));
+    btn.appendChild(
+      el(
+        'span',
+        'pick-sub',
+        `${c.elixir != null ? c.elixir + ' élixir' : 'Variable'}${c.evo ? ' · Evo' : ''}`
+      )
+    );
+    btn.onclick = () => {
+      if (isPicked) {
+        draftCards = draftCards.filter((x) => x !== c.name);
+      } else if (draftCards.length < 8) {
+        draftCards.push(c.name);
+      } else {
+        statusEl.textContent = 'Maximum 8 cartes par deck (retire une carte pour en choisir une autre).';
+        return;
+      }
+      syncDraftElixir();
+      renderDraftDeckUI();
+      renderCardPicker();
+    };
+    grid.appendChild(btn);
+  });
+}
+
+function validateDeck(cards, rawElixir) {
   if (!cards.length && !rawElixir) {
     return { deck_cards: [], elixir_avg: null };
   }
-
   if (cards.length !== 8) {
-    return { error: 'Un deck doit contenir exactement 8 cartes séparées par des virgules.' };
+    return { error: 'Sélectionne exactement 8 cartes pour partager un deck (ou vide la sélection).' };
   }
-
   const elixir = parseFloat(rawElixir);
   if (Number.isNaN(elixir) || elixir < 1.0 || elixir > 9.9) {
     return { error: 'Indique un coût moyen en élixir valide (entre 1.0 et 9.9).' };
   }
-
   return {
     deck_cards: cards,
     elixir_avg: Number(elixir.toFixed(1)),
@@ -217,10 +478,8 @@ async function loadAll() {
   if (me) {
     const myProf = profs[me.id] || {};
     const ps = document.getElementById('pseudo');
-    const cl = document.getElementById('clan');
     const tr = document.getElementById('troph');
     if (document.activeElement !== ps) ps.value = myProf.username || '';
-    if (document.activeElement !== cl) cl.value = myProf.clan || '';
     if (document.activeElement !== tr) tr.value = myProf.trophies ?? '';
   }
 
@@ -244,6 +503,7 @@ async function loadAll() {
   }));
 
   render();
+  syncAuthUI();
 }
 
 function renderDeckBox(p) {
@@ -266,8 +526,11 @@ function renderDeckBox(p) {
 
   const grid = el('div', 'deck-grid');
   p.deck_cards.forEach((cardName) => {
-    const tile = el('div', 'deck-card', cardName);
+    const tile = el('div', 'deck-card');
     tile.title = cardName;
+    const isEvo = CARD_MAP.get(cardName)?.evo || /^evo\b/i.test(cardName);
+    tile.appendChild(el('span', '', cardName));
+    if (isEvo) tile.appendChild(el('span', 'evo-tag', 'EVO'));
     grid.appendChild(tile);
   });
   box.appendChild(grid);
@@ -276,6 +539,7 @@ function renderDeckBox(p) {
 
 function renderEditForm(p) {
   const wrap = el('div', 'edit-box');
+  let editCards = [...(p.deck_cards || [])];
 
   const ta = el('textarea');
   ta.maxLength = 1000;
@@ -289,13 +553,6 @@ function renderEditForm(p) {
     sel.appendChild(opt);
   });
 
-  const deckRow = el('div', 'deck-inputs');
-  const cardsInp = el('input');
-  cardsInp.placeholder = '8 cartes séparées par des virgules (vide pour retirer le deck)';
-  cardsInp.value = (p.deck_cards || []).join(', ');
-  cardsInp.style.flex = '1';
-  cardsInp.style.minWidth = '200px';
-
   const elixirInp = el('input');
   elixirInp.type = 'number';
   elixirInp.step = '0.1';
@@ -305,8 +562,63 @@ function renderEditForm(p) {
   elixirInp.style.maxWidth = '130px';
   elixirInp.value = p.elixir_avg != null ? p.elixir_avg : '';
 
-  deckRow.appendChild(cardsInp);
-  deckRow.appendChild(elixirInp);
+  const editCardsBar = el('div', 'selected-bar');
+  const editPicker = el('div', 'picker-grid');
+  const editSearch = el('input');
+  editSearch.placeholder = 'Filtrer une carte pour modifier le deck…';
+  editSearch.style.padding = '7px 12px';
+
+  function refreshEditCards() {
+    editCardsBar.replaceChildren();
+    editCards.forEach((name, idx) => {
+      const pill = el('span', 'sel-pill');
+      pill.appendChild(el('span', '', name));
+      const rm = el('button', '', '✕');
+      rm.type = 'button';
+      rm.onclick = () => {
+        editCards.splice(idx, 1);
+        const avg = computeAvgElixir(editCards);
+        if (avg != null) elixirInp.value = avg.toFixed(1);
+        refreshEditCards();
+        refreshEditPicker();
+      };
+      pill.appendChild(rm);
+      editCardsBar.appendChild(pill);
+    });
+  }
+
+  function refreshEditPicker() {
+    editPicker.replaceChildren();
+    const q = editSearch.value.trim().toLowerCase();
+    CARDS_CATALOG.filter((c) => !q || c.name.toLowerCase().includes(q)).forEach((c) => {
+      const picked = editCards.includes(c.name);
+      const btn = el('button', picked ? 'pick-btn picked' : 'pick-btn');
+      btn.type = 'button';
+      btn.appendChild(el('span', '', c.name));
+      btn.appendChild(
+        el('span', 'pick-sub', `${c.elixir != null ? c.elixir + ' élixir' : 'Variable'}${c.evo ? ' · Evo' : ''}`)
+      );
+      btn.onclick = () => {
+        if (picked) {
+          editCards = editCards.filter((x) => x !== c.name);
+        } else if (editCards.length < 8) {
+          editCards.push(c.name);
+        } else {
+          statusEl.textContent = 'Maximum 8 cartes par deck.';
+          return;
+        }
+        const avg = computeAvgElixir(editCards);
+        if (avg != null) elixirInp.value = avg.toFixed(1);
+        refreshEditCards();
+        refreshEditPicker();
+      };
+      editPicker.appendChild(btn);
+    });
+  }
+
+  editSearch.oninput = refreshEditPicker;
+  refreshEditCards();
+  refreshEditPicker();
 
   const actions = el('div', 'edit-actions');
   const cancelBtn = el('button', '', 'Annuler');
@@ -323,7 +635,7 @@ function renderEditForm(p) {
       return;
     }
 
-    const parsedDeck = parseDeckInput(cardsInp.value, elixirInp.value.trim());
+    const parsedDeck = validateDeck(editCards, elixirInp.value.trim());
     if (parsedDeck.error) {
       statusEl.textContent = parsedDeck.error;
       return;
@@ -354,7 +666,10 @@ function renderEditForm(p) {
 
   wrap.appendChild(ta);
   wrap.appendChild(sel);
-  wrap.appendChild(deckRow);
+  wrap.appendChild(elixirInp);
+  wrap.appendChild(editCardsBar);
+  wrap.appendChild(editSearch);
+  wrap.appendChild(editPicker);
   wrap.appendChild(actions);
   return wrap;
 }
@@ -385,7 +700,7 @@ function render() {
       el(
         'div',
         'time',
-        [pf.clan, pf.trophies ? '🏆 ' + pf.trophies : '', ago(p.created_at)]
+        [pf.trophies ? '🏆 ' + pf.trophies : '', ago(p.created_at)]
           .filter(Boolean)
           .join(' · ')
       )
@@ -512,6 +827,24 @@ function syncAuthUI() {
   }
 }
 
+document.getElementById('toggleDeckDrawer').onclick = () => {
+  const drawer = document.getElementById('deckDrawer');
+  drawer.hidden = !drawer.hidden;
+};
+
+document.getElementById('cardSearch').oninput = (ev) => {
+  pickerQuery = ev.target.value;
+  renderCardPicker();
+};
+
+document.getElementById('clearDeckBtn').onclick = () => {
+  draftCards = [];
+  elixirAvgInput.value = '';
+  syncDraftElixir();
+  renderDraftDeckUI();
+  renderCardPicker();
+};
+
 document.getElementById('loginBtn').onclick = async () => {
   const email = document.getElementById('email').value.trim();
   const password = document.getElementById('password').value;
@@ -536,12 +869,11 @@ document.getElementById('logoutBtn').onclick = async () => {
 document.getElementById('saveprof').onclick = async () => {
   if (!me) return;
   const username = document.getElementById('pseudo').value.trim().slice(0, 30) || 'Joueur';
-  const clan = document.getElementById('clan').value.trim().slice(0, 40);
   const trophies = Math.max(0, Math.min(20000, parseInt(document.getElementById('troph').value, 10) || 0));
 
   const { error } = await supabase
     .from('profiles')
-    .upsert({ id: me.id, username, clan, trophies, updated_at: new Date().toISOString() });
+    .upsert({ id: me.id, username, trophies, updated_at: new Date().toISOString() });
 
   statusEl.textContent = error ? 'Erreur profil' : 'Profil enregistré';
   if (!error) await loadAll();
@@ -550,13 +882,10 @@ document.getElementById('saveprof').onclick = async () => {
 document.getElementById('pub').onclick = async () => {
   if (!me) return;
   const txt = document.getElementById('txt');
-  const deckCardsInput = document.getElementById('deckCards');
-  const elixirAvgInput = document.getElementById('elixirAvg');
-
   const content = txt.value.trim();
   if (!content) return;
 
-  const parsedDeck = parseDeckInput(deckCardsInput.value, elixirAvgInput.value.trim());
+  const parsedDeck = validateDeck(draftCards, elixirAvgInput.value.trim());
   if (parsedDeck.error) {
     statusEl.textContent = parsedDeck.error;
     return;
@@ -574,8 +903,12 @@ document.getElementById('pub').onclick = async () => {
     statusEl.textContent = 'Publication refusée';
   } else {
     txt.value = '';
-    deckCardsInput.value = '';
+    draftCards = [];
     elixirAvgInput.value = '';
+    document.getElementById('deckDrawer').hidden = true;
+    syncDraftElixir();
+    renderDraftDeckUI();
+    renderCardPicker();
     statusEl.textContent = 'Publication envoyée';
     await loadAll();
   }
@@ -597,6 +930,9 @@ supabase
   .subscribe();
 
 renderTabs();
+renderCardFilters();
+renderDraftDeckUI();
+renderCardPicker();
 const { data: { session } } = await supabase.auth.getSession();
 me = session?.user || null;
 syncAuthUI();
