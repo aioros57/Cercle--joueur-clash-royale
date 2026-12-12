@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -6,117 +5,150 @@
 <title>Le Cercle des joueurs Clash Royale</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
-:root{--bg:#f0f2f5;--card:#fff;--text:#1c1e21;--muted:#65676b;--blue:#1877f2;--line:#dddfe2;--chip:#e7f3ff;--elixir:#7c3aed;--elixir-bg:#f3e8ff;--evo:#d97706;--evo-bg:#fef3c7;
+:root{--bg:#f0f2f5;--card:#fff;--text:#1c1e21;--muted:#65676b;--blue:#1877f2;--line:#dddfe2;--chip:#e7f3ff;--green:#16a34a;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#18191a;--card:#242526;--text:#e4e6eb;--muted:#b0b3b8;--blue:#4599ff;--line:#3e4042;--chip:#263951;--elixir:#c084fc;--elixir-bg:#3b1d5e;--evo:#fbbf24;--evo-bg:#452c04}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#18191a;--card:#242526;--text:#e4e6eb;--muted:#b0b3b8;--blue:#4599ff;--line:#3e4042;--chip:#263951;--green:#4ade80}}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
-header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--card);border-bottom:1px solid var(--line);z-index:5;padding:10px 16px;display:flex;align-items:center;gap:10px}
-header b{font-size:24px;color:var(--blue);letter-spacing:-.5px}
-header span{margin-left:auto;color:var(--muted);font-size:13px}
-.banner{max-width:600px;margin:0 auto;padding:0 12px}.banner svg{display:block;width:100%;height:auto;border-radius:0 0 12px 12px}
-main{max-width:600px;margin:0 auto;padding:16px 12px 40px}
-.card{background:var(--card);border-radius:10px;padding:12px 14px;margin-bottom:14px;box-shadow:0 1px 2px rgba(0,0,0,.15)}
-textarea,input{width:100%;font:inherit;color:var(--text);background:var(--bg);border:0;border-radius:18px;padding:9px 14px;outline:none}
-textarea{resize:vertical;min-height:70px;border-radius:12px}
-button{font:inherit;cursor:pointer;border:0;border-radius:8px;padding:7px 12px;background:none;color:var(--muted);font-weight:600}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--card);border-bottom:1px solid var(--line);z-index:10;padding:10px 16px;display:flex;align-items:center;gap:12px}
+header b{font-size:22px;color:var(--blue);letter-spacing:-.5px;white-space:nowrap}
+header .search-wrap{flex:1;max-width:300px}
+header span#status{margin-left:auto;color:var(--muted);font-size:13px;white-space:nowrap}
+.banner{max-width:960px;margin:0 auto;padding:0 12px}
+.banner svg{display:block;width:100%;max-height:190px;object-fit:cover;border-radius:0 0 14px 14px}
+.layout{max-width:960px;margin:0 auto;padding:16px 12px 48px;display:grid;grid-template-columns:1fr 290px;gap:16px;align-items:start}
+@media (max-width:820px){.layout{grid-template-columns:1fr}}
+.card{background:var(--card);border-radius:12px;padding:13px 15px;margin-bottom:14px;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.card h3{margin:0 0 10px;font-size:15px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+textarea,input[type="text"],input[type="email"],input[type="password"],input[type="number"],input[type="search"]{width:100%;font:inherit;color:var(--text);background:var(--bg);border:0;border-radius:18px;padding:9px 14px;outline:none}
+textarea{resize:vertical;min-height:74px;border-radius:12px}
+button{font:inherit;cursor:pointer;border:0;border-radius:8px;padding:7px 12px;background:none;color:var(--muted);font-weight:600;transition:background .15s}
 button:hover{background:var(--bg)}
-button.primary{background:var(--blue);color:#fff;float:right;margin-top:8px}
+button.primary{background:var(--blue);color:#fff}
+button.primary:disabled{opacity:.6;cursor:not-allowed}
 button.on{color:var(--blue)}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.av{width:40px;height:40px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}
+.av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#1d4ed8,#7c3aed);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}
 .sm{width:30px;height:30px;font-size:13px}
 .name{font-weight:600}.time{font-size:12px;color:var(--muted)}
-.body{margin:10px 0;white-space:pre-wrap;word-break:break-word;font-size:16px}
-.stats{color:var(--muted);font-size:13px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.body{margin:10px 0;white-space:pre-wrap;word-break:break-word;font-size:15.5px}
+.post-img{width:100%;max-height:460px;object-fit:contain;background:#000;border-radius:10px;margin:8px 0;display:block;cursor:zoom-in}
+.stats{color:var(--muted);font-size:13px;padding:6px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between}
 .acts{display:flex;border-bottom:1px solid var(--line);margin-bottom:8px}.acts button{flex:1}
-.cm{display:flex;gap:8px;margin:6px 0;align-items:flex-start}
+.cm{display:flex;gap:8px;margin:7px 0;align-items:flex-start}
 .cm div.b{background:var(--bg);border-radius:14px;padding:6px 12px;flex:1}
 .cm-del{padding:4px 8px;font-size:12px;color:var(--muted)}
 .cm-del:hover{color:#ef4444}
-select{font:inherit;color:var(--text);background:var(--bg);border:0;border-radius:8px;padding:7px 8px;margin-top:8px}
+select{font:inherit;color:var(--text);background:var(--bg);border:0;border-radius:8px;padding:7px 10px}
 .chip{display:inline-block;background:var(--chip);color:var(--blue);border-radius:10px;padding:1px 8px;font-size:12px;font-weight:600;margin-left:6px}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.tabs button{background:var(--card);border-radius:16px}.tabs button.on{background:var(--blue);color:#fff}
+.clan-badge{display:inline-block;background:rgba(22,163,74,.14);color:var(--green);border-radius:10px;padding:1px 8px;font-size:12px;font-weight:600;margin-left:6px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{background:var(--card);border-radius:16px}
+.tabs button.on{background:var(--blue);color:#fff}
+.composer-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.photo-btn{background:var(--bg);color:var(--text);border-radius:18px;padding:7px 13px;font-size:13px;display:inline-flex;align-items:center;gap:6px}
+.preview-wrap{position:relative;margin-top:10px;display:inline-block;max-width:100%}
+.preview-wrap img{max-height:220px;border-radius:10px;display:block;border:1px solid var(--line)}
+.preview-rm{position:absolute;top:6px;right:6px;background:rgba(0,0,0,.7);color:#fff;border-radius:50%;width:26px;height:26px;padding:0;font-size:13px}
+.member-item{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}
+.member-item:last-child{border-bottom:0}
+.member-info{min-width:0;flex:1}
+.member-name{font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.member-sub{font-size:12px;color:var(--muted)}
 .empty{text-align:center;color:var(--muted);padding:30px}
-.deck-box{background:var(--bg);border-radius:10px;padding:10px;margin:8px 0 10px}
-.deck-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;font-size:13px;font-weight:700}
-.deck-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.elixir{background:var(--elixir-bg);color:var(--elixir);padding:2px 9px;border-radius:999px}
-.evo-tag{background:var(--evo-bg);color:var(--evo);padding:1px 6px;border-radius:6px;font-size:10px;font-weight:800;margin-left:4px;vertical-align:middle}
-.copy-btn{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:12px;color:var(--text)}
-.copy-btn:hover{border-color:var(--blue);color:var(--blue)}
-.deck-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-.deck-card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:12px;font-weight:600;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.deck-toolbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
-.drawer{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:8px}
-.drawer-top{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
-.drawer-filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
-.drawer-filters button{background:var(--card);border-radius:14px;padding:5px 10px;font-size:12px}
-.drawer-filters button.on{background:var(--blue);color:#fff}
-.picker-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:6px;max-height:240px;overflow-y:auto;padding-right:2px}
-.pick-btn{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 8px;text-align:left;font-size:12px;color:var(--text);display:flex;flex-direction:column;gap:2px}
-.pick-btn.picked{border-color:var(--blue);background:var(--chip);color:var(--blue)}
-.pick-sub{font-size:11px;color:var(--muted)}
-.selected-bar{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.sel-pill{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 9px;font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:5px}
-.sel-pill button{padding:0 2px;font-size:12px;color:var(--muted)}
 .edit-box{margin:10px 0;display:flex;flex-direction:column;gap:8px}
 .edit-actions{display:flex;justify-content:flex-end;gap:8px}
-.edit-actions button.save{background:var(--blue);color:#fff}
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:50;display:flex;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
+.lightbox[hidden]{display:none}
+.lightbox img{max-width:95vw;max-height:92vh;border-radius:10px}
 </style>
 </head>
 <body>
-<header><b>⚔️ Cercle CR</b><span id="status">Connexion…</span></header>
-<div class="banner"><svg viewBox="0 0 600 200" role="img" aria-label="Bannière : Le Cercle des joueurs Clash Royale"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d4ed8"/><stop offset="1" stop-color="#7c3aed"/></linearGradient><linearGradient id="o" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde047"/><stop offset="1" stop-color="#f59e0b"/></linearGradient></defs><rect width="600" height="200" fill="url(#g)"/><g fill="#0f172a" opacity=".35"><path d="M0 200V120h18v-14h14v14h14v-14h14v14h18v80z"/><path d="M600 200V120h-18v-14h-14v14h-14v-14h-14v14h-18v80z"/><rect x="60" y="150" width="60" height="50"/><rect x="480" y="150" width="60" height="50"/></g><g stroke="#e2e8f0" stroke-width="6" stroke-linecap="round"><path d="M170 60l60 60M230 60l-60 60" opacity=".7"/><path d="M370 60l60 60M430 60l-60 60" opacity=".7"/></g><path d="M270 62l15 22 15-30 15 30 15-22-8 40h-44z" fill="url(#o)" stroke="#92400e" stroke-width="3" stroke-linejoin="round"/><text x="300" y="142" text-anchor="middle" font-family="system-ui,Arial,sans-serif" font-weight="800" font-size="30" fill="#fff">Le Cercle des joueurs</text><text x="300" y="175" text-anchor="middle" font-family="system-ui,Arial,sans-serif" font-weight="800" font-size="26" fill="#fde047">Clash Royale</text></svg></div>
-<main>
-  <div class="card" id="authBox">
-    <div id="loggedOut" class="row">
-      <input id="email" type="email" placeholder="E-mail" style="flex:1;min-width:150px">
-      <input id="password" type="password" placeholder="Mot de passe (6+ car.)" style="flex:1;min-width:150px">
-      <button id="loginBtn" class="on">Connexion</button>
-      <button id="signupBtn">Inscription</button>
-    </div>
-    <div id="loggedIn" class="row" hidden>
-      <span id="who" class="name" style="margin-right:auto"></span>
-      <button id="logoutBtn">Déconnexion</button>
-    </div>
-  </div>
+<header>
+  <b>⚔️ Cercle CR</b>
+  <div class="search-wrap"><input id="searchInput" type="search" placeholder="Rechercher un message ou un joueur…"></div>
+  <span id="status">Connexion…</span>
+</header>
 
-  <div class="card" id="prof" hidden>
-    <div class="row">
-      <input id="pseudo" maxlength="30" placeholder="Mon pseudo" style="flex:1;min-width:160px">
-      <input id="troph" type="number" min="0" max="20000" placeholder="Mes trophées" style="max-width:160px">
-      <button id="saveprof" class="on">Enregistrer</button>
-    </div>
-  </div>
+<div class="banner">
+  <svg viewBox="0 0 960 190" role="img" aria-label="Bannière : Le Cercle des joueurs Clash Royale">
+    <defs>
+      <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d4ed8"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
+      <linearGradient id="o" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde047"/><stop offset="1" stop-color="#f59e0b"/></linearGradient>
+    </defs>
+    <rect width="960" height="190" fill="url(#g)"/>
+    <g fill="#0f172a" opacity=".3">
+      <path d="M0 190V110h22v-14h16v14h16v-14h16v14h22v80z"/>
+      <path d="M960 190V110h-22v-14h-16v14h-16v-14h-16v14h-22v80z"/>
+      <rect x="85" y="140" width="75" height="50"/><rect x="800" y="140" width="75" height="50"/>
+    </g>
+    <path d="M450 48l15 22 15-30 15 30 15-22-8 40h-44z" fill="url(#o)" stroke="#92400e" stroke-width="3" stroke-linejoin="round"/>
+    <text x="480" y="128" text-anchor="middle" font-family="system-ui,Arial,sans-serif" font-weight="800" font-size="30" fill="#fff">Le Cercle des joueurs Clash Royale</text>
+    <text x="480" y="158" text-anchor="middle" font-family="system-ui,Arial,sans-serif" font-weight="600" font-size="16" fill="#fde047">Le réseau social de ton clan et de l’arène</text>
+  </svg>
+</div>
 
-  <div class="card" id="composer" hidden>
-    <textarea id="txt" maxlength="1000" placeholder="Quoi de neuf ?"></textarea>
-    <div class="deck-toolbar">
-      <button type="button" id="toggleDeckDrawer" class="copy-btn">🃏 Choisir les 8 cartes (0/8)</button>
-      <div class="deck-meta">
-        <span class="elixir" id="liveElixir">⚡ Élixir moy. : —</span>
-        <input id="elixirAvg" type="number" step="0.1" min="1.0" max="9.9" placeholder="Élixir" style="max-width:95px;padding:6px 10px">
+<div class="layout">
+  <main>
+    <div class="card" id="authBox">
+      <div id="loggedOut" class="row">
+        <input id="email" type="email" placeholder="E-mail" style="flex:1;min-width:150px">
+        <input id="password" type="password" placeholder="Mot de passe (6+ car.)" style="flex:1;min-width:150px">
+        <button id="loginBtn" class="on">Connexion</button>
+        <button id="signupBtn">Inscription</button>
+      </div>
+      <div id="loggedIn" class="row" hidden>
+        <span id="who" class="name" style="margin-right:auto"></span>
+        <button id="logoutBtn">Déconnexion</button>
       </div>
     </div>
-    <div class="selected-bar" id="selectedCardsBar"></div>
-    <div class="drawer" id="deckDrawer" hidden>
-      <div class="drawer-top">
-        <input id="cardSearch" placeholder="Rechercher une carte ou Evo…" style="flex:1;min-width:180px;padding:7px 12px">
-        <button type="button" id="clearDeckBtn" class="copy-btn">Vider</button>
-      </div>
-      <div class="drawer-filters" id="cardFilters"></div>
-      <div class="picker-grid" id="cardPickerGrid"></div>
-    </div>
-    <select id="cat"></select>
-    <button class="primary" id="pub">Publier</button>
-    <div style="clear:both"></div>
-  </div>
 
-  <div class="tabs" id="tabs"></div>
-  <div id="feed"><div class="empty">Chargement du fil…</div></div>
-</main>
+    <div class="card" id="composer" hidden>
+      <div class="row" style="margin-bottom:8px">
+        <div class="av" id="composerAv">?</div>
+        <span class="name" id="composerPrompt">Partage une actu, un combat ou une photo avec le clan…</span>
+      </div>
+      <textarea id="txt" maxlength="1000" placeholder="Quoi de neuf dans l’arène ?"></textarea>
+      <div class="preview-wrap" id="imgPreviewWrap" hidden>
+        <img id="imgPreview" alt="Aperçu de l’image">
+        <button type="button" class="preview-rm" id="rmImgBtn" title="Retirer l’image">✕</button>
+      </div>
+      <div class="composer-bar">
+        <div class="row">
+          <label class="photo-btn" for="imgInput">🖼️ Photo / Capture</label>
+          <input id="imgInput" type="file" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
+          <select id="cat"></select>
+        </div>
+        <button class="primary" id="pub">Publier</button>
+      </div>
+    </div>
+
+    <div class="tabs" id="tabs"></div>
+    <div id="feed"><div class="empty">Chargement du fil…</div></div>
+  </main>
+
+  <aside>
+    <div class="card" id="prof" hidden>
+      <h3>Mon profil joueur</h3>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <input id="pseudo" type="text" maxlength="30" placeholder="Mon pseudo">
+        <input id="clan" type="text" maxlength="40" placeholder="Mon clan (ex: France Royale)">
+        <input id="troph" type="number" min="0" max="20000" placeholder="Mes trophées">
+        <button id="saveprof" class="primary">Enregistrer mon profil</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Membres du cercle (<span id="membersCount">0</span>)</h3>
+      <div id="membersList"><div class="time">Chargement des membres…</div></div>
+    </div>
+  </aside>
+</div>
+
+<div class="lightbox" id="lightbox" hidden>
+  <img id="lightboxImg" alt="Image agrandie">
+</div>
 
 <script type="module">
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
@@ -125,161 +157,21 @@ const SUPABASE_URL = 'https://vhgstlawdygnqhuyjrkd.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_w_RHitYBVmO_9MoxWJdY9Q_sHgDr2TD';
 
 const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-const CATS = ['Tous', 'Général', 'Decks', 'Recherche de clan', 'Astuces'];
-
-const CARDS_CATALOG = [
-  // Évolutions (Evo)
-  { name: 'Evo Squelettes', elixir: 1, evo: true },
-  { name: 'Evo Esprit de glace', elixir: 1, evo: true },
-  { name: 'Evo Sapeurs', elixir: 2, evo: true },
-  { name: 'Evo Chauves-souris', elixir: 2, evo: true },
-  { name: 'Evo Bombardier', elixir: 2, evo: true },
-  { name: 'Evo Électrocution', elixir: 2, evo: true },
-  { name: 'Evo Méga boule de neige', elixir: 2, evo: true },
-  { name: 'Evo Chevalier', elixir: 3, evo: true },
-  { name: 'Evo Archères', elixir: 3, evo: true },
-  { name: 'Evo Artificière', elixir: 3, evo: true },
-  { name: 'Evo Fût à gobelins', elixir: 3, evo: true },
-  { name: 'Evo Fût à squelettes', elixir: 3, evo: true },
-  { name: 'Evo Gobelin à sarbacane', elixir: 3, evo: true },
-  { name: 'Evo Fantôme royal', elixir: 3, evo: true },
-  { name: 'Evo Armée de squelettes', elixir: 3, evo: true },
-  { name: 'Evo Princesse', elixir: 3, evo: true },
-  { name: 'Evo Canon', elixir: 3, evo: true },
-  { name: 'Evo Tesla', elixir: 4, evo: true },
-  { name: 'Evo Mortier', elixir: 4, evo: true },
-  { name: 'Evo Walkyrie', elixir: 4, evo: true },
-  { name: 'Evo Bélier de combat', elixir: 4, evo: true },
-  { name: 'Evo Bûcheron', elixir: 4, evo: true },
-  { name: 'Evo Mousquetaire', elixir: 4, evo: true },
-  { name: 'Evo Dragon de l’enfer', elixir: 4, evo: true },
-  { name: 'Evo Cage gobeline', elixir: 4, evo: true },
-  { name: 'Evo Foreuse gobeline', elixir: 4, evo: true },
-  { name: 'Evo Fournaise', elixir: 4, evo: true },
-  { name: 'Evo Chasseur', elixir: 4, evo: true },
-  { name: 'Evo Sorcière', elixir: 5, evo: true },
-  { name: 'Evo Bourreau', elixir: 5, evo: true },
-  { name: 'Evo Bébé dragon', elixir: 4, evo: true },
-  { name: 'Evo Électro-dragon', elixir: 5, evo: true },
-  { name: 'Evo Horde de gargouilles', elixir: 5, evo: true },
-  { name: 'Evo Cochons royaux', elixir: 5, evo: true },
-  { name: 'Evo Géant', elixir: 5, evo: true },
-  { name: 'Evo Géant royal', elixir: 6, evo: true },
-  { name: 'Evo Géant gobelin', elixir: 6, evo: true },
-  { name: 'Evo Barbares d’élite', elixir: 6, evo: true },
-  { name: 'Evo P.E.K.K.A', elixir: 7, evo: true },
-  { name: 'Evo Méga chevalier', elixir: 7, evo: true },
-  { name: 'Evo Recrues royales', elixir: 7, evo: true },
-  { name: 'Evo Électro-géant', elixir: 7, evo: true },
-  { name: 'Evo Miroir', elixir: null, evo: true },
-
-  // Autres cartes (troupes, sorts, bâtiments, champions)
-  { name: 'Squelettes', elixir: 1, evo: false },
-  { name: 'Esprit de glace', elixir: 1, evo: false },
-  { name: 'Esprit de feu', elixir: 1, evo: false },
-  { name: 'Électro-esprit', elixir: 1, evo: false },
-  { name: 'Esprit de guérison', elixir: 1, evo: false },
-  { name: 'La Bûche', elixir: 2, evo: false },
-  { name: 'Électrocution', elixir: 2, evo: false },
-  { name: 'Boule de neige géante', elixir: 2, evo: false },
-  { name: 'Gobelins à lances', elixir: 2, evo: false },
-  { name: 'Gobelins', elixir: 2, evo: false },
-  { name: 'Chauves-souris', elixir: 2, evo: false },
-  { name: 'Sapeurs', elixir: 2, evo: false },
-  { name: 'Golem de glace', elixir: 2, evo: false },
-  { name: 'Bombardier', elixir: 2, evo: false },
-  { name: 'Fût à barbares', elixir: 2, evo: false },
-  { name: 'Chevalier', elixir: 3, evo: false },
-  { name: 'Archères', elixir: 3, evo: false },
-  { name: 'Artificière', elixir: 3, evo: false },
-  { name: 'Fût à gobelins', elixir: 3, evo: false },
-  { name: 'Fût à squelettes', elixir: 3, evo: false },
-  { name: 'Gobelin à sarbacane', elixir: 3, evo: false },
-  { name: 'Fantôme royal', elixir: 3, evo: false },
-  { name: 'Armée de squelettes', elixir: 3, evo: false },
-  { name: 'Princesse', elixir: 3, evo: false },
-  { name: 'Canon', elixir: 3, evo: false },
-  { name: 'Flèches', elixir: 3, evo: false },
-  { name: 'Tornade', elixir: 3, evo: false },
-  { name: 'Séisme', elixir: 3, evo: false },
-  { name: 'Colis royal', elixir: 3, evo: false },
-  { name: 'Mégagargouille', elixir: 3, evo: false },
-  { name: 'Gargouilles', elixir: 3, evo: false },
-  { name: 'Gang de gobelins', elixir: 3, evo: false },
-  { name: 'Mineur', elixir: 3, evo: false },
-  { name: 'Voleuse', elixir: 3, evo: false },
-  { name: 'Sorcier de glace', elixir: 3, evo: false },
-  { name: 'Mousquetaire', elixir: 4, evo: false },
-  { name: 'Mini P.E.K.K.A', elixir: 4, evo: false },
-  { name: 'Chevaucheur de cochon', elixir: 4, evo: false },
-  { name: 'Walkyrie', elixir: 4, evo: false },
-  { name: 'Bélier de combat', elixir: 4, evo: false },
-  { name: 'Bûcheron', elixir: 4, evo: false },
-  { name: 'Dragon de l’enfer', elixir: 4, evo: false },
-  { name: 'Bébé dragon', elixir: 4, evo: false },
-  { name: 'Tesla', elixir: 4, evo: false },
-  { name: 'Mortier', elixir: 4, evo: false },
-  { name: 'Tour à bombes', elixir: 4, evo: false },
-  { name: 'Cage gobeline', elixir: 4, evo: false },
-  { name: 'Foreuse gobeline', elixir: 4, evo: false },
-  { name: 'Boule de feu', elixir: 4, evo: false },
-  { name: 'Poison', elixir: 4, evo: false },
-  { name: 'Gel', elixir: 4, evo: false },
-  { name: 'Chasseur', elixir: 4, evo: false },
-  { name: 'Machine volante', elixir: 4, evo: false },
-  { name: 'Zappies', elixir: 4, evo: false },
-  { name: 'Arbre généreux', elixir: 4, evo: false },
-  { name: 'Chevalier d’or', elixir: 4, evo: false },
-  { name: 'Chevaucheuse de bélier', elixir: 5, evo: false },
-  { name: 'Sorcière', elixir: 5, evo: false },
-  { name: 'Bourreau', elixir: 5, evo: false },
-  { name: 'Électro-dragon', elixir: 5, evo: false },
-  { name: 'Horde de gargouilles', elixir: 5, evo: false },
-  { name: 'Cochons royaux', elixir: 5, evo: false },
-  { name: 'Géant', elixir: 5, evo: false },
-  { name: 'Ballon', elixir: 5, evo: false },
-  { name: 'Prince', elixir: 5, evo: false },
-  { name: 'Sorcier', elixir: 5, evo: false },
-  { name: 'Tour de l’enfer', elixir: 5, evo: false },
-  { name: 'Cimetière', elixir: 5, evo: false },
-  { name: 'Bouliste', elixir: 5, evo: false },
-  { name: 'Racailles', elixir: 5, evo: false },
-  { name: 'Reine des archers', elixir: 5, evo: false },
-  { name: 'Roi squelette', elixir: 4, evo: false },
-  { name: 'Moine', elixir: 5, evo: false },
-  { name: 'Géant royal', elixir: 6, evo: false },
-  { name: 'Géant gobelin', elixir: 6, evo: false },
-  { name: 'Barbares d’élite', elixir: 6, evo: false },
-  { name: 'Foudre', elixir: 6, evo: false },
-  { name: 'Roquette', elixir: 6, evo: false },
-  { name: 'Squelette géant', elixir: 6, evo: false },
-  { name: 'Sparky', elixir: 6, evo: false },
-  { name: 'Extracteur d’élixir', elixir: 6, evo: false },
-  { name: 'P.E.K.K.A', elixir: 7, evo: false },
-  { name: 'Méga chevalier', elixir: 7, evo: false },
-  { name: 'Recrues royales', elixir: 7, evo: false },
-  { name: 'Électro-géant', elixir: 7, evo: false },
-  { name: 'Molosse de lave', elixir: 7, evo: false },
-  { name: 'Golem', elixir: 8, evo: false },
-  { name: 'Trois mousquetaires', elixir: 9, evo: false },
-  { name: 'Miroir', elixir: null, evo: false },
-];
-
-const CARD_MAP = new Map(CARDS_CATALOG.map((c) => [c.name, c]));
+const CATS = ['Tous', 'Mon clan', 'Général', 'Combats & Replays', 'Recrutement clan', 'Astuces'];
 
 const feed = document.getElementById('feed');
 const statusEl = document.getElementById('status');
-const elixirAvgInput = document.getElementById('elixirAvg');
-const liveElixirEl = document.getElementById('liveElixir');
+const imgInput = document.getElementById('imgInput');
+const imgPreviewWrap = document.getElementById('imgPreviewWrap');
+const imgPreview = document.getElementById('imgPreview');
 
 let posts = [];
 let profs = {};
 let me = null;
 let cat = 'Tous';
+let searchQuery = '';
 let editingPostId = null;
-let draftCards = [];
-let pickerFilter = 'all'; // 'all' | 'evo' | 'base'
-let pickerQuery = '';
+let selectedFile = null;
 
 function el(tag, cls, text) {
   const node = document.createElement(tag);
@@ -305,141 +197,6 @@ function ago(ts) {
   return new Date(time).toLocaleDateString('fr-FR');
 }
 
-function computeAvgElixir(cards) {
-  const known = cards
-    .map((name) => CARD_MAP.get(name)?.elixir)
-    .filter((v) => typeof v === 'number');
-  if (!known.length) return null;
-  const avg = known.reduce((acc, v) => acc + v, 0) / known.length;
-  return Number(avg.toFixed(1));
-}
-
-function syncDraftElixir() {
-  const avg = computeAvgElixir(draftCards);
-  if (avg != null) {
-    liveElixirEl.textContent = `⚡ Élixir moy. : ${avg.toFixed(1)}`;
-    elixirAvgInput.value = avg.toFixed(1);
-  } else {
-    liveElixirEl.textContent = '⚡ Élixir moy. : —';
-  }
-}
-
-function renderDraftDeckUI() {
-  document.getElementById('toggleDeckDrawer').textContent =
-    `🃏 Choisir les 8 cartes (${draftCards.length}/8)`;
-
-  const bar = document.getElementById('selectedCardsBar');
-  bar.replaceChildren();
-  draftCards.forEach((name, idx) => {
-    const pill = el('span', 'sel-pill');
-    pill.appendChild(el('span', '', name));
-    const rm = el('button', '', '✕');
-    rm.type = 'button';
-    rm.onclick = () => {
-      draftCards.splice(idx, 1);
-      syncDraftElixir();
-      renderDraftDeckUI();
-      renderCardPicker();
-    };
-    pill.appendChild(rm);
-    bar.appendChild(pill);
-  });
-}
-
-function renderCardFilters() {
-  const box = document.getElementById('cardFilters');
-  box.replaceChildren();
-  [
-    { id: 'all', label: 'Toutes' },
-    { id: 'evo', label: '⚡ Évolutions (Evo)' },
-    { id: 'base', label: 'Autres cartes' },
-  ].forEach((f) => {
-    const b = el('button', pickerFilter === f.id ? 'on' : '', f.label);
-    b.type = 'button';
-    b.onclick = () => {
-      pickerFilter = f.id;
-      renderCardFilters();
-      renderCardPicker();
-    };
-    box.appendChild(b);
-  });
-}
-
-function renderCardPicker() {
-  const grid = document.getElementById('cardPickerGrid');
-  grid.replaceChildren();
-  const q = pickerQuery.trim().toLowerCase();
-
-  const list = CARDS_CATALOG.filter((c) => {
-    if (pickerFilter === 'evo' && !c.evo) return false;
-    if (pickerFilter === 'base' && c.evo) return false;
-    if (q && !c.name.toLowerCase().includes(q)) return false;
-    return true;
-  });
-
-  list.forEach((c) => {
-    const isPicked = draftCards.includes(c.name);
-    const btn = el('button', isPicked ? 'pick-btn picked' : 'pick-btn');
-    btn.type = 'button';
-    btn.appendChild(el('span', '', c.name));
-    btn.appendChild(
-      el(
-        'span',
-        'pick-sub',
-        `${c.elixir != null ? c.elixir + ' élixir' : 'Variable'}${c.evo ? ' · Evo' : ''}`
-      )
-    );
-    btn.onclick = () => {
-      if (isPicked) {
-        draftCards = draftCards.filter((x) => x !== c.name);
-      } else if (draftCards.length < 8) {
-        draftCards.push(c.name);
-      } else {
-        statusEl.textContent = 'Maximum 8 cartes par deck (retire une carte pour en choisir une autre).';
-        return;
-      }
-      syncDraftElixir();
-      renderDraftDeckUI();
-      renderCardPicker();
-    };
-    grid.appendChild(btn);
-  });
-}
-
-function validateDeck(cards, rawElixir) {
-  if (!cards.length && !rawElixir) {
-    return { deck_cards: [], elixir_avg: null };
-  }
-  if (cards.length !== 8) {
-    return { error: 'Sélectionne exactement 8 cartes pour partager un deck (ou vide la sélection).' };
-  }
-  const elixir = parseFloat(rawElixir);
-  if (Number.isNaN(elixir) || elixir < 1.0 || elixir > 9.9) {
-    return { error: 'Indique un coût moyen en élixir valide (entre 1.0 et 9.9).' };
-  }
-  return {
-    deck_cards: cards,
-    elixir_avg: Number(elixir.toFixed(1)),
-  };
-}
-
-async function copyDeckToClipboard(p, btn) {
-  const deckText =
-    `Deck Clash Royale (${p.elixir_avg != null ? Number(p.elixir_avg).toFixed(1) + ' élixir' : '8 cartes'}) : ` +
-    p.deck_cards.join(', ');
-  try {
-    await navigator.clipboard.writeText(deckText);
-    const oldText = btn.textContent;
-    btn.textContent = '✓ Copié !';
-    statusEl.textContent = 'Deck copié dans le presse-papiers';
-    setTimeout(() => {
-      btn.textContent = oldText;
-    }, 1800);
-  } catch {
-    statusEl.textContent = 'Copie impossible sur ce navigateur';
-  }
-}
-
 function renderTabs() {
   const box = document.getElementById('tabs');
   box.replaceChildren();
@@ -455,17 +212,45 @@ function renderTabs() {
 }
 
 const catSelect = document.getElementById('cat');
-CATS.slice(1).forEach((c) => {
+CATS.filter((c) => c !== 'Tous' && c !== 'Mon clan').forEach((c) => {
   const opt = el('option', '', c);
   opt.value = c;
   catSelect.appendChild(opt);
 });
 
+function renderMembers() {
+  const list = document.getElementById('membersList');
+  const members = Object.values(profs).sort((a, b) => (b.trophies || 0) - (a.trophies || 0));
+  document.getElementById('membersCount').textContent = members.length;
+
+  if (!members.length) {
+    list.replaceChildren(el('div', 'time', 'Aucun membre inscrit pour le moment.'));
+    return;
+  }
+
+  const frag = document.createDocumentFragment();
+  members.forEach((m) => {
+    const item = el('div', 'member-item');
+    item.appendChild(el('div', 'av sm', (m.username || 'J').trim().charAt(0).toUpperCase()));
+
+    const info = el('div', 'member-info');
+    info.appendChild(el('div', 'member-name', m.username || 'Joueur'));
+    const subParts = [];
+    if (m.clan) subParts.push('🛡️ ' + m.clan);
+    if (m.trophies) subParts.push('🏆 ' + m.trophies);
+    info.appendChild(el('div', 'member-sub', subParts.join(' · ') || 'Sans clan renseigné'));
+    item.appendChild(info);
+
+    frag.appendChild(item);
+  });
+  list.replaceChildren(frag);
+}
+
 async function loadAll() {
   const [{ data: profilesData }, { data: postsData }, { data: likesData }, { data: commentsData }] =
     await Promise.all([
       supabase.from('profiles').select('*'),
-      supabase.from('posts').select('*').order('created_at', { ascending: false }).limit(50),
+      supabase.from('posts').select('*').order('created_at', { ascending: false }).limit(60),
       supabase.from('post_likes').select('post_id, user_id'),
       supabase.from('comments').select('*').order('created_at', { ascending: true }),
     ]);
@@ -478,8 +263,10 @@ async function loadAll() {
   if (me) {
     const myProf = profs[me.id] || {};
     const ps = document.getElementById('pseudo');
+    const cl = document.getElementById('clan');
     const tr = document.getElementById('troph');
     if (document.activeElement !== ps) ps.value = myProf.username || '';
+    if (document.activeElement !== cl) cl.value = myProf.clan || '';
     if (document.activeElement !== tr) tr.value = myProf.trophies ?? '';
   }
 
@@ -497,128 +284,28 @@ async function loadAll() {
 
   posts = (postsData || []).map((p) => ({
     ...p,
-    deck_cards: p.deck_cards || [],
     likes: likesByPost[p.id] || [],
     comments: commentsByPost[p.id] || [],
   }));
 
+  renderMembers();
   render();
   syncAuthUI();
 }
 
-function renderDeckBox(p) {
-  if (!Array.isArray(p.deck_cards) || p.deck_cards.length === 0) return null;
-  const box = el('div', 'deck-box');
-  const top = el('div', 'deck-top');
-
-  const meta = el('div', 'deck-meta');
-  meta.appendChild(el('span', '', `🃏 Deck (${p.deck_cards.length} cartes)`));
-  if (p.elixir_avg != null) {
-    meta.appendChild(el('span', 'elixir', `⚡ ${Number(p.elixir_avg).toFixed(1)} élixir moy.`));
-  }
-  top.appendChild(meta);
-
-  const copyBtn = el('button', 'copy-btn', '📋 Copier le deck');
-  copyBtn.onclick = () => copyDeckToClipboard(p, copyBtn);
-  top.appendChild(copyBtn);
-
-  box.appendChild(top);
-
-  const grid = el('div', 'deck-grid');
-  p.deck_cards.forEach((cardName) => {
-    const tile = el('div', 'deck-card');
-    tile.title = cardName;
-    const isEvo = CARD_MAP.get(cardName)?.evo || /^evo\b/i.test(cardName);
-    tile.appendChild(el('span', '', cardName));
-    if (isEvo) tile.appendChild(el('span', 'evo-tag', 'EVO'));
-    grid.appendChild(tile);
-  });
-  box.appendChild(grid);
-  return box;
-}
-
 function renderEditForm(p) {
   const wrap = el('div', 'edit-box');
-  let editCards = [...(p.deck_cards || [])];
-
   const ta = el('textarea');
   ta.maxLength = 1000;
   ta.value = p.content;
 
   const sel = el('select');
-  CATS.slice(1).forEach((c) => {
+  CATS.filter((c) => c !== 'Tous' && c !== 'Mon clan').forEach((c) => {
     const opt = el('option', '', c);
     opt.value = c;
     if (c === p.category) opt.selected = true;
     sel.appendChild(opt);
   });
-
-  const elixirInp = el('input');
-  elixirInp.type = 'number';
-  elixirInp.step = '0.1';
-  elixirInp.min = '1.0';
-  elixirInp.max = '9.9';
-  elixirInp.placeholder = 'Élixir moy.';
-  elixirInp.style.maxWidth = '130px';
-  elixirInp.value = p.elixir_avg != null ? p.elixir_avg : '';
-
-  const editCardsBar = el('div', 'selected-bar');
-  const editPicker = el('div', 'picker-grid');
-  const editSearch = el('input');
-  editSearch.placeholder = 'Filtrer une carte pour modifier le deck…';
-  editSearch.style.padding = '7px 12px';
-
-  function refreshEditCards() {
-    editCardsBar.replaceChildren();
-    editCards.forEach((name, idx) => {
-      const pill = el('span', 'sel-pill');
-      pill.appendChild(el('span', '', name));
-      const rm = el('button', '', '✕');
-      rm.type = 'button';
-      rm.onclick = () => {
-        editCards.splice(idx, 1);
-        const avg = computeAvgElixir(editCards);
-        if (avg != null) elixirInp.value = avg.toFixed(1);
-        refreshEditCards();
-        refreshEditPicker();
-      };
-      pill.appendChild(rm);
-      editCardsBar.appendChild(pill);
-    });
-  }
-
-  function refreshEditPicker() {
-    editPicker.replaceChildren();
-    const q = editSearch.value.trim().toLowerCase();
-    CARDS_CATALOG.filter((c) => !q || c.name.toLowerCase().includes(q)).forEach((c) => {
-      const picked = editCards.includes(c.name);
-      const btn = el('button', picked ? 'pick-btn picked' : 'pick-btn');
-      btn.type = 'button';
-      btn.appendChild(el('span', '', c.name));
-      btn.appendChild(
-        el('span', 'pick-sub', `${c.elixir != null ? c.elixir + ' élixir' : 'Variable'}${c.evo ? ' · Evo' : ''}`)
-      );
-      btn.onclick = () => {
-        if (picked) {
-          editCards = editCards.filter((x) => x !== c.name);
-        } else if (editCards.length < 8) {
-          editCards.push(c.name);
-        } else {
-          statusEl.textContent = 'Maximum 8 cartes par deck.';
-          return;
-        }
-        const avg = computeAvgElixir(editCards);
-        if (avg != null) elixirInp.value = avg.toFixed(1);
-        refreshEditCards();
-        refreshEditPicker();
-      };
-      editPicker.appendChild(btn);
-    });
-  }
-
-  editSearch.oninput = refreshEditPicker;
-  refreshEditCards();
-  refreshEditPicker();
 
   const actions = el('div', 'edit-actions');
   const cancelBtn = el('button', '', 'Annuler');
@@ -627,28 +314,16 @@ function renderEditForm(p) {
     render();
   };
 
-  const saveBtn = el('button', 'save', 'Enregistrer');
+  const saveBtn = el('button', 'primary', 'Enregistrer');
   saveBtn.onclick = async () => {
     const newContent = ta.value.trim();
     if (!newContent) {
       statusEl.textContent = 'Le message ne peut pas être vide.';
       return;
     }
-
-    const parsedDeck = validateDeck(editCards, elixirInp.value.trim());
-    if (parsedDeck.error) {
-      statusEl.textContent = parsedDeck.error;
-      return;
-    }
-
     const { error } = await supabase
       .from('posts')
-      .update({
-        content: newContent,
-        category: sel.value,
-        deck_cards: parsedDeck.deck_cards,
-        elixir_avg: parsedDeck.elixir_avg,
-      })
+      .update({ content: newContent, category: sel.value })
       .eq('id', p.id)
       .eq('user_id', me.id);
 
@@ -663,13 +338,8 @@ function renderEditForm(p) {
 
   actions.appendChild(cancelBtn);
   actions.appendChild(saveBtn);
-
   wrap.appendChild(ta);
   wrap.appendChild(sel);
-  wrap.appendChild(elixirInp);
-  wrap.appendChild(editCardsBar);
-  wrap.appendChild(editSearch);
-  wrap.appendChild(editPicker);
   wrap.appendChild(actions);
   return wrap;
 }
@@ -677,10 +347,33 @@ function renderEditForm(p) {
 function render() {
   const open = document.activeElement?.dataset?.pid;
   const val = open ? document.activeElement.value : '';
-  const vis = posts.filter((p) => cat === 'Tous' || p.category === cat);
+  const q = searchQuery.trim().toLowerCase();
+  const myClan = me ? (profs[me.id]?.clan || '').trim().toLowerCase() : '';
+
+  const vis = posts.filter((p) => {
+    const authorProf = profs[p.user_id] || {};
+    if (cat === 'Mon clan') {
+      if (!myClan) return false;
+      if ((authorProf.clan || '').trim().toLowerCase() !== myClan) return false;
+    } else if (cat !== 'Tous' && p.category !== cat) {
+      return false;
+    }
+
+    if (q) {
+      const matchText = (p.content || '').toLowerCase().includes(q);
+      const matchAuthor = (authorProf.username || '').toLowerCase().includes(q);
+      const matchClan = (authorProf.clan || '').toLowerCase().includes(q);
+      if (!matchText && !matchAuthor && !matchClan) return false;
+    }
+    return true;
+  });
 
   if (!vis.length) {
-    feed.replaceChildren(el('div', 'empty', 'Aucune publication. Soyez le premier !'));
+    const msg =
+      cat === 'Mon clan' && !myClan
+        ? 'Renseigne ton nom de clan dans « Mon profil joueur » à droite pour filtrer les messages de ton clan.'
+        : 'Aucune publication à afficher.';
+    feed.replaceChildren(el('div', 'empty', msg));
     return;
   }
 
@@ -691,18 +384,17 @@ function render() {
     head.appendChild(el('div', 'av', ini(p.user_id)));
 
     const meta = el('div');
+    const pf = profs[p.user_id] || {};
     const title = el('div', 'name', nm(p.user_id));
+    if (pf.clan) title.appendChild(el('span', 'clan-badge', '🛡️ ' + pf.clan));
     title.appendChild(el('span', 'chip', p.category || 'Général'));
     meta.appendChild(title);
 
-    const pf = profs[p.user_id] || {};
     meta.appendChild(
       el(
         'div',
         'time',
-        [pf.trophies ? '🏆 ' + pf.trophies : '', ago(p.created_at)]
-          .filter(Boolean)
-          .join(' · ')
+        [pf.trophies ? '🏆 ' + pf.trophies : '', ago(p.created_at)].filter(Boolean).join(' · ')
       )
     );
     head.appendChild(meta);
@@ -712,20 +404,30 @@ function render() {
       card.appendChild(renderEditForm(p));
     } else {
       card.appendChild(el('div', 'body', p.content));
-      const deckBox = renderDeckBox(p);
-      if (deckBox) card.appendChild(deckBox);
+      if (p.image_url) {
+        const img = el('img', 'post-img');
+        img.src = p.image_url;
+        img.alt = 'Image partagée par ' + nm(p.user_id);
+        img.loading = 'lazy';
+        img.onclick = () => {
+          document.getElementById('lightboxImg').src = p.image_url;
+          document.getElementById('lightbox').hidden = false;
+        };
+        card.appendChild(img);
+      }
     }
 
     const likes = p.likes || [];
     const cms = p.comments || [];
     const liked = Boolean(me && likes.includes(me.id));
 
-    card.appendChild(
-      el('div', 'stats', `👍 ${likes.length} · ${cms.length} commentaire${cms.length > 1 ? 's' : ''}`)
-    );
+    const stats = el('div', 'stats');
+    stats.appendChild(el('span', '', `👍 ${likes.length} J’aime`));
+    stats.appendChild(el('span', '', `${cms.length} commentaire${cms.length > 1 ? 's' : ''}`));
+    card.appendChild(stats);
 
     const acts = el('div', 'acts');
-    const likeBtn = el('button', liked ? 'on' : '', liked ? 'J’aime déjà' : 'J’aime');
+    const likeBtn = el('button', liked ? 'on' : '', liked ? '👍 J’aime déjà' : '👍 J’aime');
     likeBtn.onclick = async () => {
       if (!me) return;
       if (liked) {
@@ -738,14 +440,14 @@ function render() {
     acts.appendChild(likeBtn);
 
     if (me && p.user_id === me.id) {
-      const editBtn = el('button', editingPostId === p.id ? 'on' : '', 'Modifier');
+      const editBtn = el('button', editingPostId === p.id ? 'on' : '', '✏️ Modifier');
       editBtn.onclick = () => {
         editingPostId = editingPostId === p.id ? null : p.id;
         render();
       };
       acts.appendChild(editBtn);
 
-      const delBtn = el('button', '', 'Supprimer');
+      const delBtn = el('button', '', '🗑️ Supprimer');
       delBtn.onclick = async () => {
         if (editingPostId === p.id) editingPostId = null;
         await supabase.from('posts').delete().eq('id', p.id);
@@ -773,12 +475,12 @@ function render() {
         };
         row.appendChild(delCm);
       }
-
       card.appendChild(row);
     });
 
     if (me) {
       const inp = el('input');
+      inp.type = 'text';
       inp.placeholder = 'Écrire un commentaire…';
       inp.maxLength = 300;
       inp.dataset.pid = p.id;
@@ -815,9 +517,11 @@ function syncAuthUI() {
     statusEl.textContent = 'Connecté';
     loggedOut.hidden = true;
     loggedIn.hidden = false;
-    who.textContent = `Connecté en tant que ${nm(me.id)}`;
+    who.textContent = `Connecté : ${nm(me.id)}`;
     document.getElementById('prof').hidden = false;
     document.getElementById('composer').hidden = false;
+    document.getElementById('composerAv').textContent = ini(me.id);
+    document.getElementById('composerPrompt').textContent = `Quoi de neuf, ${nm(me.id)} ?`;
   } else {
     statusEl.textContent = 'Lecture seule';
     loggedOut.hidden = false;
@@ -827,22 +531,33 @@ function syncAuthUI() {
   }
 }
 
-document.getElementById('toggleDeckDrawer').onclick = () => {
-  const drawer = document.getElementById('deckDrawer');
-  drawer.hidden = !drawer.hidden;
+imgInput.onchange = () => {
+  const file = imgInput.files?.[0];
+  if (!file) return;
+  if (file.size > 5 * 1024 * 1024) {
+    statusEl.textContent = 'Image trop lourde (5 Mo maximum).';
+    imgInput.value = '';
+    return;
+  }
+  selectedFile = file;
+  imgPreview.src = URL.createObjectURL(file);
+  imgPreviewWrap.hidden = false;
 };
 
-document.getElementById('cardSearch').oninput = (ev) => {
-  pickerQuery = ev.target.value;
-  renderCardPicker();
+document.getElementById('rmImgBtn').onclick = () => {
+  selectedFile = null;
+  imgInput.value = '';
+  imgPreviewWrap.hidden = true;
+  imgPreview.removeAttribute('src');
 };
 
-document.getElementById('clearDeckBtn').onclick = () => {
-  draftCards = [];
-  elixirAvgInput.value = '';
-  syncDraftElixir();
-  renderDraftDeckUI();
-  renderCardPicker();
+document.getElementById('lightbox').onclick = () => {
+  document.getElementById('lightbox').hidden = true;
+};
+
+document.getElementById('searchInput').oninput = (ev) => {
+  searchQuery = ev.target.value;
+  render();
 };
 
 document.getElementById('loginBtn').onclick = async () => {
@@ -869,11 +584,12 @@ document.getElementById('logoutBtn').onclick = async () => {
 document.getElementById('saveprof').onclick = async () => {
   if (!me) return;
   const username = document.getElementById('pseudo').value.trim().slice(0, 30) || 'Joueur';
+  const clan = document.getElementById('clan').value.trim().slice(0, 40);
   const trophies = Math.max(0, Math.min(20000, parseInt(document.getElementById('troph').value, 10) || 0));
 
   const { error } = await supabase
     .from('profiles')
-    .upsert({ id: me.id, username, trophies, updated_at: new Date().toISOString() });
+    .upsert({ id: me.id, username, clan, trophies, updated_at: new Date().toISOString() });
 
   statusEl.textContent = error ? 'Erreur profil' : 'Profil enregistré';
   if (!error) await loadAll();
@@ -881,36 +597,56 @@ document.getElementById('saveprof').onclick = async () => {
 
 document.getElementById('pub').onclick = async () => {
   if (!me) return;
+  const pubBtn = document.getElementById('pub');
   const txt = document.getElementById('txt');
   const content = txt.value.trim();
-  if (!content) return;
 
-  const parsedDeck = validateDeck(draftCards, elixirAvgInput.value.trim());
-  if (parsedDeck.error) {
-    statusEl.textContent = parsedDeck.error;
+  if (!content && !selectedFile) {
+    statusEl.textContent = 'Écris un message ou choisis une image.';
     return;
   }
 
-  const { error } = await supabase.from('posts').insert({
-    user_id: me.id,
-    content,
-    category: catSelect.value || 'Général',
-    deck_cards: parsedDeck.deck_cards,
-    elixir_avg: parsedDeck.elixir_avg,
-  });
+  pubBtn.disabled = true;
+  statusEl.textContent = 'Publication en cours…';
+  let imageUrl = null;
 
-  if (error) {
-    statusEl.textContent = 'Publication refusée';
-  } else {
-    txt.value = '';
-    draftCards = [];
-    elixirAvgInput.value = '';
-    document.getElementById('deckDrawer').hidden = true;
-    syncDraftElixir();
-    renderDraftDeckUI();
-    renderCardPicker();
-    statusEl.textContent = 'Publication envoyée';
-    await loadAll();
+  try {
+    if (selectedFile) {
+      const ext = (selectedFile.name.split('.').pop() || 'jpg').toLowerCase();
+      const path = `${me.id}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+      const { error: uploadError } = await supabase.storage
+        .from('post-images')
+        .upload(path, selectedFile, { cacheControl: '3600', upsert: false });
+
+      if (uploadError) {
+        statusEl.textContent = 'Échec envoi image : ' + uploadError.message;
+        pubBtn.disabled = false;
+        return;
+      }
+
+      const { data: pubUrlData } = supabase.storage.from('post-images').getPublicUrl(path);
+      imageUrl = pubUrlData.publicUrl;
+    }
+
+    const { error } = await supabase.from('posts').insert({
+      user_id: me.id,
+      content: content || '📷 Image partagée',
+      category: catSelect.value || 'Général',
+      image_url: imageUrl,
+    });
+
+    if (error) {
+      statusEl.textContent = 'Publication refusée : ' + error.message;
+    } else {
+      txt.value = '';
+      selectedFile = null;
+      imgInput.value = '';
+      imgPreviewWrap.hidden = true;
+      statusEl.textContent = 'Publié !';
+      await loadAll();
+    }
+  } finally {
+    pubBtn.disabled = false;
   }
 };
 
@@ -930,9 +666,6 @@ supabase
   .subscribe();
 
 renderTabs();
-renderCardFilters();
-renderDraftDeckUI();
-renderCardPicker();
 const { data: { session } } = await supabase.auth.getSession();
 me = session?.user || null;
 syncAuthUI();
@@ -941,3 +674,4 @@ syncAuthUI();
 </script>
 </body>
 </html>
+
