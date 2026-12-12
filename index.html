@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Le Cercle des joueurs Clash Royale</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f0f2f5;--card:#fff;--text:#1c1e21;--muted:#65676b;--blue:#1877f2;--line:#dddfe2;--chip:#e7f3ff;--elixir:#7c3aed;--elixir-bg:#f3e8ff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#18191a;--card:#242526;--text:#e4e6eb;--muted:#b0b3b8;--blue:#4599ff;--line:#3e4042;--chip:#263951;--elixir:#c084fc;--elixir-bg:#3b1d5e}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--card);border-bottom:1px solid var(--line);z-index:5;padding:10px 16px;display:flex;align-items:center;gap:10px}
+header b{font-size:24px;color:var(--blue);letter-spacing:-.5px}
+header span{margin-left:auto;color:var(--muted);font-size:13px}
+.banner{max-width:600px;margin:0 auto;padding:0 12px}.banner svg{display:block;width:100%;height:auto;border-radius:0 0 12px 12px}
+main{max-width:600px;margin:0 auto;padding:16px 12px 40px}
+.card{background:var(--card);border-radius:10px;padding:12px 14px;margin-bottom:14px;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+textarea,input{width:100%;font:inherit;color:var(--text);background:var(--bg);border:0;border-radius:18px;padding:9px 14px;outline:none}
+textarea{resize:vertical;min-height:70px;border-radius:12px}
+button{font:inherit;cursor:pointer;border:0;border-radius:8px;padding:7px 12px;background:none;color:var(--muted);font-weight:600}
+button:hover{background:var(--bg)}
+button.primary{background:var(--blue);color:#fff;float:right;margin-top:8px}
+button.on{color:var(--blue)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.av{width:40px;height:40px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}
+.sm{width:30px;height:30px;font-size:13px}
+.name{font-weight:600}.time{font-size:12px;color:var(--muted)}
+.body{margin:10px 0;white-space:pre-wrap;word-break:break-word;font-size:16px}
+.stats{color:var(--muted);font-size:13px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.acts{display:flex;border-bottom:1px solid var(--line);margin-bottom:8px}.acts button{flex:1}
+.cm{display:flex;gap:8px;margin:6px 0;align-items:flex-start}
+.cm div.b{background:var(--bg);border-radius:14px;padding:6px 12px;flex:1}
+.cm-del{padding:4px 8px;font-size:12px;color:var(--muted)}
+.cm-del:hover{color:#ef4444}
+select{font:inherit;color:var(--text);background:var(--bg);border:0;border-radius:8px;padding:7px 8px;margin-top:8px}
+.chip{display:inline-block;background:var(--chip);color:var(--blue);border-radius:10px;padding:1px 8px;font-size:12px;font-weight:600;margin-left:6px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.tabs button{background:var(--card);border-radius:16px}.tabs button.on{background:var(--blue);color:#fff}
+.empty{text-align:center;color:var(--muted);padding:30px}
+.deck-box{background:var(--bg);border-radius:10px;padding:10px;margin:8px 0 10px}
+.deck-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;font-size:13px;font-weight:700}
+.deck-meta{display:flex;align-items:center;gap:8px}
+.elixir{background:var(--elixir-bg);color:var(--elixir);padding:2px 9px;border-radius:999px}
+.copy-btn{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:12px;color:var(--text)}
+.copy-btn:hover{border-color:var(--blue);color:var(--blue)}
+.deck-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.deck-card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:12px;font-weight:600;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.deck-inputs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.hint{font-size:12px;color:var(--muted);margin-top:4px}
+.edit-box{margin:10px 0;display:flex;flex-direction:column;gap:8px}
+.edit-actions{display:flex;justify-content:flex-end;gap:8px}
+.edit-actions button.save{background:var(--blue);color:#fff}
+</style>
+</head>
+<body>
+<header><b>⚔️ Cercle CR</b><span id="status">Connexion…</span></header>
+<div class="banner"><svg viewBox="0 0 600 200" role="img" aria-label="Bannière : Le Cercle des joueurs Clash Royale"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d4ed8"/><stop offset="1" stop-color="#7c3aed"/></linearGradient><linearGradient id="o" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde047"/><stop offset="1" stop-color="#f59e0b"/></linearGradient></defs><rect width="600" height="200" fill="url(#g)"/><g fill="#0f172a" opacity=".35"><path d="M0 200V120h18v-14h14v14h14v-14h14v14h18v80z"/><path d="M600 200V120h-18v-14h-14v14h-14v-14h-14v14h-18v80z"/><rect x="60" y="150" width="60" height="50"/><rect x="480" y="150" width="60" height="50"/></g><g stroke="#e2e8f0" stroke-width="6" stroke-linecap="round"><path d="M170 60l60 60M230 60l-60 60" opacity=".7"/><path d="M370 60l60 60M430 60l-60 60" opacity=".7"/></g><path d="M270 62l15 22 15-30 15 30 15-22-8 40h-44z" fill="url(#o)" stroke="#92400e" stroke-width="3" stroke-linejoin="round"/><text x="300" y="142" text-anchor="middle" font-family="system-ui,Arial,sans-serif" font-weight="800" font-size="30" fill="#fff">Le Cercle des joueurs</text><text x="300" y="175" text-anchor="middle" font-family="system-ui,Arial,sans-serif" font-weight="800" font-size="26" fill="#fde047">Clash Royale</text></svg></div>
+<main>
+  <div class="card" id="authBox">
+    <div id="loggedOut" class="row">
+      <input id="email" type="email" placeholder="E-mail" style="flex:1;min-width:150px">
+      <input id="password" type="password" placeholder="Mot de passe (6+ car.)" style="flex:1;min-width:150px">
+      <button id="loginBtn" class="on">Connexion</button>
+      <button id="signupBtn">Inscription</button>
+    </div>
+    <div id="loggedIn" class="row" hidden>
+      <span id="who" class="name" style="margin-right:auto"></span>
+      <button id="logoutBtn">Déconnexion</button>
+    </div>
+  </div>
+
+  <div class="card" id="prof" hidden>
+    <div class="row">
+      <input id="pseudo" maxlength="30" placeholder="Mon pseudo">
+      <input id="clan" maxlength="40" placeholder="Mon clan">
+      <input id="troph" type="number" min="0" max="20000" placeholder="Trophées" style="max-width:120px">
+      <button id="saveprof" class="on">Enregistrer</button>
+    </div>
+  </div>
+
+  <div class="card" id="composer" hidden>
+    <textarea id="txt" maxlength="1000" placeholder="Quoi de neuf ?"></textarea>
+    <div class="deck-inputs">
+      <input id="deckCards" placeholder="8 cartes séparées par des virgules (ex: Chevaucheur, Bûche, Mousquetaire...)" style="flex:1;min-width:220px">
+      <input id="elixirAvg" type="number" step="0.1" min="1.0" max="9.9" placeholder="Élixir moy. (ex: 3.1)" style="max-width:165px">
+    </div>
+    <div class="hint">Optionnel : renseigne les 8 cartes et le coût moyen en élixir pour partager un deck.</div>
+    <select id="cat"></select>
+    <button class="primary" id="pub">Publier</button>
+    <div style="clear:both"></div>
+  </div>
+
+  <div class="tabs" id="tabs"></div>
+  <div id="feed"><div class="empty">Chargement du fil…</div></div>
+</main>
+
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+const SUPABASE_URL = 'https://supabase.com/dashboard/project/vhgstlawdygnqhuyjrkd';
+const SUPABASE_ANON_KEY = 'sb_publishable_w_RHitYBVmO_9MoxWJdY9Q_sHgDr2TD';
+
+const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const CATS = ['Tous', 'Général', 'Decks', 'Recherche de clan', 'Astuces'];
+
+const feed = document.getElementById('feed');
+const statusEl = document.getElementById('status');
+
+let posts = [];
+let profs = {};
+let me = null;
+let cat = 'Tous';
+let editingPostId = null;
+
+function el(tag, cls, text) {
+  const node = document.createElement(tag);
+  if (cls) node.className = cls;
+  if (text != null) node.textContent = text;
+  return node;
+}
+
+function nm(id) {
+  return (profs[id] && profs[id].username) || 'Joueur';
+}
+
+function ini(id) {
+  return nm(id).trim().charAt(0).toUpperCase() || '?';
+}
+
+function ago(ts) {
+  const time = typeof ts === 'number' ? ts : new Date(ts).getTime();
+  const s = (Date.now() - time) / 1000;
+  if (s < 60) return 'À l’instant';
+  if (s < 3600) return Math.floor(s / 60) + ' min';
+  if (s < 86400) return Math.floor(s / 3600) + ' h';
+  return new Date(time).toLocaleDateString('fr-FR');
+}
+
+function parseDeckInput(rawCards, rawElixir) {
+  const cards = rawCards
+    .split(',')
+    .map((c) => c.trim())
+    .filter(Boolean);
+
+  if (!cards.length && !rawElixir) {
+    return { deck_cards: [], elixir_avg: null };
+  }
+
+  if (cards.length !== 8) {
+    return { error: 'Un deck doit contenir exactement 8 cartes séparées par des virgules.' };
+  }
+
+  const elixir = parseFloat(rawElixir);
+  if (Number.isNaN(elixir) || elixir < 1.0 || elixir > 9.9) {
+    return { error: 'Indique un coût moyen en élixir valide (entre 1.0 et 9.9).' };
+  }
+
+  return {
+    deck_cards: cards,
+    elixir_avg: Number(elixir.toFixed(1)),
+  };
+}
+
+async function copyDeckToClipboard(p, btn) {
+  const deckText =
+    `Deck Clash Royale (${p.elixir_avg != null ? Number(p.elixir_avg).toFixed(1) + ' élixir' : '8 cartes'}) : ` +
+    p.deck_cards.join(', ');
+  try {
+    await navigator.clipboard.writeText(deckText);
+    const oldText = btn.textContent;
+    btn.textContent = '✓ Copié !';
+    statusEl.textContent = 'Deck copié dans le presse-papiers';
+    setTimeout(() => {
+      btn.textContent = oldText;
+    }, 1800);
+  } catch {
+    statusEl.textContent = 'Copie impossible sur ce navigateur';
+  }
+}
+
+function renderTabs() {
+  const box = document.getElementById('tabs');
+  box.replaceChildren();
+  CATS.forEach((c) => {
+    const btn = el('button', c === cat ? 'on' : '', c);
+    btn.onclick = () => {
+      cat = c;
+      renderTabs();
+      render();
+    };
+    box.appendChild(btn);
+  });
+}
+
+const catSelect = document.getElementById('cat');
+CATS.slice(1).forEach((c) => {
+  const opt = el('option', '', c);
+  opt.value = c;
+  catSelect.appendChild(opt);
+});
+
+async function loadAll() {
+  const [{ data: profilesData }, { data: postsData }, { data: likesData }, { data: commentsData }] =
+    await Promise.all([
+      supabase.from('profiles').select('*'),
+      supabase.from('posts').select('*').order('created_at', { ascending: false }).limit(50),
+      supabase.from('post_likes').select('post_id, user_id'),
+      supabase.from('comments').select('*').order('created_at', { ascending: true }),
+    ]);
+
+  profs = {};
+  (profilesData || []).forEach((p) => {
+    profs[p.id] = p;
+  });
+
+  if (me) {
+    const myProf = profs[me.id] || {};
+    const ps = document.getElementById('pseudo');
+    const cl = document.getElementById('clan');
+    const tr = document.getElementById('troph');
+    if (document.activeElement !== ps) ps.value = myProf.username || '';
+    if (document.activeElement !== cl) cl.value = myProf.clan || '';
+    if (document.activeElement !== tr) tr.value = myProf.trophies ?? '';
+  }
+
+  const likesByPost = {};
+  (likesData || []).forEach((l) => {
+    likesByPost[l.post_id] = likesByPost[l.post_id] || [];
+    likesByPost[l.post_id].push(l.user_id);
+  });
+
+  const commentsByPost = {};
+  (commentsData || []).forEach((cm) => {
+    commentsByPost[cm.post_id] = commentsByPost[cm.post_id] || [];
+    commentsByPost[cm.post_id].push(cm);
+  });
+
+  posts = (postsData || []).map((p) => ({
+    ...p,
+    deck_cards: p.deck_cards || [],
+    likes: likesByPost[p.id] || [],
+    comments: commentsByPost[p.id] || [],
+  }));
+
+  render();
+}
+
+function renderDeckBox(p) {
+  if (!Array.isArray(p.deck_cards) || p.deck_cards.length === 0) return null;
+  const box = el('div', 'deck-box');
+  const top = el('div', 'deck-top');
+
+  const meta = el('div', 'deck-meta');
+  meta.appendChild(el('span', '', `🃏 Deck (${p.deck_cards.length} cartes)`));
+  if (p.elixir_avg != null) {
+    meta.appendChild(el('span', 'elixir', `⚡ ${Number(p.elixir_avg).toFixed(1)} élixir moy.`));
+  }
+  top.appendChild(meta);
+
+  const copyBtn = el('button', 'copy-btn', '📋 Copier le deck');
+  copyBtn.onclick = () => copyDeckToClipboard(p, copyBtn);
+  top.appendChild(copyBtn);
+
+  box.appendChild(top);
+
+  const grid = el('div', 'deck-grid');
+  p.deck_cards.forEach((cardName) => {
+    const tile = el('div', 'deck-card', cardName);
+    tile.title = cardName;
+    grid.appendChild(tile);
+  });
+  box.appendChild(grid);
+  return box;
+}
+
+function renderEditForm(p) {
+  const wrap = el('div', 'edit-box');
+
+  const ta = el('textarea');
+  ta.maxLength = 1000;
+  ta.value = p.content;
+
+  const sel = el('select');
+  CATS.slice(1).forEach((c) => {
+    const opt = el('option', '', c);
+    opt.value = c;
+    if (c === p.category) opt.selected = true;
+    sel.appendChild(opt);
+  });
+
+  const deckRow = el('div', 'deck-inputs');
+  const cardsInp = el('input');
+  cardsInp.placeholder = '8 cartes séparées par des virgules (vide pour retirer le deck)';
+  cardsInp.value = (p.deck_cards || []).join(', ');
+  cardsInp.style.flex = '1';
+  cardsInp.style.minWidth = '200px';
+
+  const elixirInp = el('input');
+  elixirInp.type = 'number';
+  elixirInp.step = '0.1';
+  elixirInp.min = '1.0';
+  elixirInp.max = '9.9';
+  elixirInp.placeholder = 'Élixir moy.';
+  elixirInp.style.maxWidth = '130px';
+  elixirInp.value = p.elixir_avg != null ? p.elixir_avg : '';
+
+  deckRow.appendChild(cardsInp);
+  deckRow.appendChild(elixirInp);
+
+  const actions = el('div', 'edit-actions');
+  const cancelBtn = el('button', '', 'Annuler');
+  cancelBtn.onclick = () => {
+    editingPostId = null;
+    render();
+  };
+
+  const saveBtn = el('button', 'save', 'Enregistrer');
+  saveBtn.onclick = async () => {
+    const newContent = ta.value.trim();
+    if (!newContent) {
+      statusEl.textContent = 'Le message ne peut pas être vide.';
+      return;
+    }
+
+    const parsedDeck = parseDeckInput(cardsInp.value, elixirInp.value.trim());
+    if (parsedDeck.error) {
+      statusEl.textContent = parsedDeck.error;
+      return;
+    }
+
+    const { error } = await supabase
+      .from('posts')
+      .update({
+        content: newContent,
+        category: sel.value,
+        deck_cards: parsedDeck.deck_cards,
+        elixir_avg: parsedDeck.elixir_avg,
+      })
+      .eq('id', p.id)
+      .eq('user_id', me.id);
+
+    if (error) {
+      statusEl.textContent = 'Modification refusée';
+    } else {
+      editingPostId = null;
+      statusEl.textContent = 'Publication modifiée';
+      await loadAll();
+    }
+  };
+
+  actions.appendChild(cancelBtn);
+  actions.appendChild(saveBtn);
+
+  wrap.appendChild(ta);
+  wrap.appendChild(sel);
+  wrap.appendChild(deckRow);
+  wrap.appendChild(actions);
+  return wrap;
+}
+
+function render() {
+  const open = document.activeElement?.dataset?.pid;
+  const val = open ? document.activeElement.value : '';
+  const vis = posts.filter((p) => cat === 'Tous' || p.category === cat);
+
+  if (!vis.length) {
+    feed.replaceChildren(el('div', 'empty', 'Aucune publication. Soyez le premier !'));
+    return;
+  }
+
+  const frag = document.createDocumentFragment();
+  vis.forEach((p) => {
+    const card = el('div', 'card');
+    const head = el('div', 'row');
+    head.appendChild(el('div', 'av', ini(p.user_id)));
+
+    const meta = el('div');
+    const title = el('div', 'name', nm(p.user_id));
+    title.appendChild(el('span', 'chip', p.category || 'Général'));
+    meta.appendChild(title);
+
+    const pf = profs[p.user_id] || {};
+    meta.appendChild(
+      el(
+        'div',
+        'time',
+        [pf.clan, pf.trophies ? '🏆 ' + pf.trophies : '', ago(p.created_at)]
+          .filter(Boolean)
+          .join(' · ')
+      )
+    );
+    head.appendChild(meta);
+    card.appendChild(head);
+
+    if (me && p.user_id === me.id && editingPostId === p.id) {
+      card.appendChild(renderEditForm(p));
+    } else {
+      card.appendChild(el('div', 'body', p.content));
+      const deckBox = renderDeckBox(p);
+      if (deckBox) card.appendChild(deckBox);
+    }
+
+    const likes = p.likes || [];
+    const cms = p.comments || [];
+    const liked = Boolean(me && likes.includes(me.id));
+
+    card.appendChild(
+      el('div', 'stats', `👍 ${likes.length} · ${cms.length} commentaire${cms.length > 1 ? 's' : ''}`)
+    );
+
+    const acts = el('div', 'acts');
+    const likeBtn = el('button', liked ? 'on' : '', liked ? 'J’aime déjà' : 'J’aime');
+    likeBtn.onclick = async () => {
+      if (!me) return;
+      if (liked) {
+        await supabase.from('post_likes').delete().eq('post_id', p.id).eq('user_id', me.id);
+      } else {
+        await supabase.from('post_likes').insert({ post_id: p.id, user_id: me.id });
+      }
+      await loadAll();
+    };
+    acts.appendChild(likeBtn);
+
+    if (me && p.user_id === me.id) {
+      const editBtn = el('button', editingPostId === p.id ? 'on' : '', 'Modifier');
+      editBtn.onclick = () => {
+        editingPostId = editingPostId === p.id ? null : p.id;
+        render();
+      };
+      acts.appendChild(editBtn);
+
+      const delBtn = el('button', '', 'Supprimer');
+      delBtn.onclick = async () => {
+        if (editingPostId === p.id) editingPostId = null;
+        await supabase.from('posts').delete().eq('id', p.id);
+        await loadAll();
+      };
+      acts.appendChild(delBtn);
+    }
+    card.appendChild(acts);
+
+    cms.forEach((k) => {
+      const row = el('div', 'cm');
+      row.appendChild(el('div', 'av sm', ini(k.user_id)));
+      const bubble = el('div', 'b');
+      bubble.appendChild(el('div', 'name', nm(k.user_id)));
+      bubble.appendChild(el('div', '', k.content));
+      row.appendChild(bubble);
+
+      if (me && k.user_id === me.id) {
+        const delCm = el('button', 'cm-del', '✕');
+        delCm.title = 'Supprimer mon commentaire';
+        delCm.onclick = async () => {
+          const { error } = await supabase.from('comments').delete().eq('id', k.id);
+          statusEl.textContent = error ? 'Suppression refusée' : 'Commentaire supprimé';
+          if (!error) await loadAll();
+        };
+        row.appendChild(delCm);
+      }
+
+      card.appendChild(row);
+    });
+
+    if (me) {
+      const inp = el('input');
+      inp.placeholder = 'Écrire un commentaire…';
+      inp.maxLength = 300;
+      inp.dataset.pid = p.id;
+      if (open === p.id) inp.value = val;
+      inp.onkeydown = async (ev) => {
+        const text = inp.value.trim();
+        if (ev.key === 'Enter' && text) {
+          inp.value = '';
+          const { error } = await supabase
+            .from('comments')
+            .insert({ post_id: p.id, user_id: me.id, content: text });
+          if (!error) await loadAll();
+        }
+      };
+      card.appendChild(inp);
+    }
+
+    frag.appendChild(card);
+  });
+
+  feed.replaceChildren(frag);
+  if (open) {
+    const target = feed.querySelector(`input[data-pid="${open}"]`);
+    if (target) target.focus();
+  }
+}
+
+function syncAuthUI() {
+  const loggedOut = document.getElementById('loggedOut');
+  const loggedIn = document.getElementById('loggedIn');
+  const who = document.getElementById('who');
+
+  if (me) {
+    statusEl.textContent = 'Connecté';
+    loggedOut.hidden = true;
+    loggedIn.hidden = false;
+    who.textContent = `Connecté en tant que ${nm(me.id)}`;
+    document.getElementById('prof').hidden = false;
+    document.getElementById('composer').hidden = false;
+  } else {
+    statusEl.textContent = 'Lecture seule';
+    loggedOut.hidden = false;
+    loggedIn.hidden = true;
+    document.getElementById('prof').hidden = true;
+    document.getElementById('composer').hidden = true;
+  }
+}
+
+document.getElementById('loginBtn').onclick = async () => {
+  const email = document.getElementById('email').value.trim();
+  const password = document.getElementById('password').value;
+  const { error } = await supabase.auth.signInWithPassword({ email, password });
+  if (error) statusEl.textContent = error.message;
+};
+
+document.getElementById('signupBtn').onclick = async () => {
+  const email = document.getElementById('email').value.trim();
+  const password = document.getElementById('password').value;
+  const { error } = await supabase.auth.signUp({ email, password });
+  statusEl.textContent = error
+    ? error.message
+    : 'Inscription envoyée (vérifie ta boîte mail si confirmation activée)';
+};
+
+document.getElementById('logoutBtn').onclick = async () => {
+  editingPostId = null;
+  await supabase.auth.signOut();
+};
+
+document.getElementById('saveprof').onclick = async () => {
+  if (!me) return;
+  const username = document.getElementById('pseudo').value.trim().slice(0, 30) || 'Joueur';
+  const clan = document.getElementById('clan').value.trim().slice(0, 40);
+  const trophies = Math.max(0, Math.min(20000, parseInt(document.getElementById('troph').value, 10) || 0));
+
+  const { error } = await supabase
+    .from('profiles')
+    .upsert({ id: me.id, username, clan, trophies, updated_at: new Date().toISOString() });
+
+  statusEl.textContent = error ? 'Erreur profil' : 'Profil enregistré';
+  if (!error) await loadAll();
+};
+
+document.getElementById('pub').onclick = async () => {
+  if (!me) return;
+  const txt = document.getElementById('txt');
+  const deckCardsInput = document.getElementById('deckCards');
+  const elixirAvgInput = document.getElementById('elixirAvg');
+
+  const content = txt.value.trim();
+  if (!content) return;
+
+  const parsedDeck = parseDeckInput(deckCardsInput.value, elixirAvgInput.value.trim());
+  if (parsedDeck.error) {
+    statusEl.textContent = parsedDeck.error;
+    return;
+  }
+
+  const { error } = await supabase.from('posts').insert({
+    user_id: me.id,
+    content,
+    category: catSelect.value || 'Général',
+    deck_cards: parsedDeck.deck_cards,
+    elixir_avg: parsedDeck.elixir_avg,
+  });
+
+  if (error) {
+    statusEl.textContent = 'Publication refusée';
+  } else {
+    txt.value = '';
+    deckCardsInput.value = '';
+    elixirAvgInput.value = '';
+    statusEl.textContent = 'Publication envoyée';
+    await loadAll();
+  }
+};
+
+supabase.auth.onAuthStateChange(async (_event, session) => {
+  me = session?.user || null;
+  syncAuthUI();
+  await loadAll();
+  syncAuthUI();
+});
+
+supabase
+  .channel('cercle-cr-realtime')
+  .on('postgres_changes', { event: '*', schema: 'public', table: 'posts' }, loadAll)
+  .on('postgres_changes', { event: '*', schema: 'public', table: 'post_likes' }, loadAll)
+  .on('postgres_changes', { event: '*', schema: 'public', table: 'comments' }, loadAll)
+  .on('postgres_changes', { event: '*', schema: 'public', table: 'profiles' }, loadAll)
+  .subscribe();
+
+renderTabs();
+const { data: { session } } = await supabase.auth.getSession();
+me = session?.user || null;
+syncAuthUI();
+await loadAll();
+syncAuthUI();
+</script>
+</body>
+</html>
